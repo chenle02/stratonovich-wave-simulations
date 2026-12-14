@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Methodology · Stratonovich wave simulations</title>
+<link rel="stylesheet" href="assets/style.css">
+<script>
+  window.MathJax = { tex: { tags: 'none' } };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+<body class="doc">
+<header class="topbar">
+  <a class="brand" href="index.html">Stratonovich wave simulations</a>
+  <nav>
+    <a href="index.html#gallery">Gallery</a>
+    <a href="methodology.html" aria-current="page">Methodology</a>
+    <a href="method.pdf">PDF</a>
+  </nav>
+</header>
+<div class="doc-layout">
+<aside class="toc">
+  <p class="toc-title">Contents</p>
+$table-of-contents$
+  <p class="toc-pdf"><a href="method.pdf">The same text as a PDF</a></p>
+</aside>
+<main class="doc-main">
+<p class="kicker">Method note</p>
+<h1 class="doc-title">$title$</h1>
+<p class="doc-byline">$for(author)$$author$$sep$, $endfor$$if(date)$ · $date$$endif$</p>
+<p class="doc-sub">This page is generated from <code>docs/method.tex</code>, the text of
+<a href="method.pdf">method.pdf</a>. It gives the formulas, reports the checks, and cites the
+simulation records and figure manifests.</p>
+$if(abstract)$
+<section class="abstract">
+<h2>Abstract</h2>
+$abstract$
+</section>
+$endif$
+$body$
+</main>
+</div>
+<footer class="foot">
+  <p>The simulations illustrate the model; they do not test the theorems of the book.
+  Code under the MIT License, © 2026 Le Chen.</p>
+</footer>
+</body>
+</html>

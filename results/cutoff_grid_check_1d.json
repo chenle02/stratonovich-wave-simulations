@@ -1,0 +1,120 @@
+{
+ "what": "cutoff sensitivity on four grids, one noise realisation restricted from the finest grid",
+ "seed": 0,
+ "deltas": [
+  0.0125,
+  0.00625
+ ],
+ "eps": 0.0025000000000000005,
+ "alpha_0": 0.5,
+ "alpha": 0.5,
+ "X": 10.0,
+ "T": 5.0,
+ "fine_grid": {
+  "dx": 0.005,
+  "dt": 0.00025,
+  "nx_box": 6801,
+  "nt": 20001,
+  "box_halfwidth": 17.0
+ },
+ "note": "same seed and parameters as figures/u1d_book_cutoff*, not the same noise realisation (the embedding sizes depend on the grid)",
+ "cutoff_change": {
+  "fine": {
+   "finer cutoff": {
+    "rel_l2_at_T": 0.35088915925307035,
+    "last_t_below_10pc_before_first_crossing": 1.95,
+    "below_10pc_again_after_first_crossing": false
+   },
+   "coarser cutoff": {
+    "rel_l2_at_T": 0.33843817364694234,
+    "last_t_below_10pc_before_first_crossing": 1.945,
+    "below_10pc_again_after_first_crossing": false
+   }
+  },
+  "dt doubled": {
+   "finer cutoff": {
+    "rel_l2_at_T": 0.35017080694664,
+    "last_t_below_10pc_before_first_crossing": 1.935,
+    "below_10pc_again_after_first_crossing": false
+   },
+   "coarser cutoff": {
+    "rel_l2_at_T": 0.3386424677398191,
+    "last_t_below_10pc_before_first_crossing": 1.93,
+    "below_10pc_again_after_first_crossing": false
+   }
+  },
+  "dx doubled": {
+   "finer cutoff": {
+    "rel_l2_at_T": 0.3507275383562014,
+    "last_t_below_10pc_before_first_crossing": 1.95,
+    "below_10pc_again_after_first_crossing": false
+   },
+   "coarser cutoff": {
+    "rel_l2_at_T": 0.3381787985720807,
+    "last_t_below_10pc_before_first_crossing": 1.945,
+    "below_10pc_again_after_first_crossing": false
+   }
+  },
+  "both doubled": {
+   "finer cutoff": {
+    "rel_l2_at_T": 0.35000248823717756,
+    "last_t_below_10pc_before_first_crossing": 1.935,
+    "below_10pc_again_after_first_crossing": false
+   },
+   "coarser cutoff": {
+    "rel_l2_at_T": 0.3383789162441867,
+    "last_t_below_10pc_before_first_crossing": 1.93,
+    "below_10pc_again_after_first_crossing": false
+   }
+  }
+ },
+ "grid_change_of_u_T": {
+  "0.0125": {
+   "dt doubled": 0.006363861877524203,
+   "dx doubled": 0.0009135935253818217,
+   "both doubled": 0.006441824370467932
+  },
+  "0.00625": {
+   "dt doubled": 0.006596364406738999,
+   "dx doubled": 0.0010033061960697792,
+   "both doubled": 0.0067143322570997355
+  }
+ },
+ "components": {
+  "0.0125": {
+   "delta": 0.0125,
+   "eps": 0.0025000000000000005,
+   "margin_points": 0,
+   "component_embedding": {
+    "time_M": 80000,
+    "space_M": 27200,
+    "time_min_over_max": 6.731878150168202e-07,
+    "space_min_over_max": -4.010227103142626e-13,
+    "time_clip_cov_error": 3.5201417759420746e-16,
+    "space_clip_cov_error": 4.8535022862393074e-11
+   }
+  },
+  "0.00625": {
+   "delta": 0.00625,
+   "eps": 0.0025000000000000005,
+   "margin_points": 0,
+   "component_embedding": {
+    "time_M": 80000,
+    "space_M": 27200,
+    "time_min_over_max": 0.00020805682539792959,
+    "space_min_over_max": -4.010227103142626e-13,
+    "time_clip_cov_error": 2.1245935042388681e-16,
+    "space_clip_cov_error": 4.8535022862393074e-11
+   }
+  }
+ },
+ "commit": "8ee1cbb5620230f51bb6654b2f189cbd15e98c46",
+ "tree_dirty": false,
+ "commit_read": "at the start of the run",
+ "versions": {
+  "python": "3.10.6",
+  "numpy": "1.25.2",
+  "scipy": "1.9.3"
+ },
+ "seconds": 230
+}

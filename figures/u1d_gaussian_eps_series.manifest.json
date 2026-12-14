@@ -1,0 +1,321 @@
+{
+ "what": "one sample of the Gaussian-smoothed equation u_tt = u_xx + u W_eps, u(0)=1, u_t(0)=0, d = 1, at five widths eps of one coupled draw; the run of the frame-6 picture (figures/u1d_gaussian.manifest.json) with two widths added",
+ "eps_is": "the standard deviation of the Gaussian mollifier in t and in x (the 'sigma' of figures/u1d_gaussian.manifest.json); not the book's regularisation in time",
+ "alpha_0": 0.5,
+ "alpha": 0.5,
+ "seed": 0,
+ "widths": [
+  0.4,
+  0.2,
+  0.1,
+  0.05,
+  0.025
+ ],
+ "same_randomness_across_widths": "one Fourier white noise weighted by the square roots of the embedding spectra at each width",
+ "frame6_fields_reproduced": {
+  "hashes_compared": {
+   "0.05": true,
+   "0.4": true,
+   "0.025": true
+  },
+  "sha256_of_u_float64": {
+   "0.4": "a747ff64cc5b6ffeeaa81a67e947dc93227a13c2ad6d9d9a066ec4f63db77b45",
+   "0.2": "b5ca56270fc244778f1d4e7c2671cb845cacd4659f5f082727713c40942ca2a0",
+   "0.1": "432824b46b46b41a108c36c8023a4f0fdfd59567ce90f7be4a1da19c4cb901ee",
+   "0.05": "1a24e7177825c92a3eb7244ae65ee4c91aae5117e3d2d9be8ef8df5d61c65475",
+   "0.025": "21c44b5a0cbf4d63bdebc3e02a04d4ba4a84cc447a479c2869da4443a34a6a15"
+  }
+ },
+ "grid": {
+  "dx": 0.005,
+  "dt": 0.0025,
+  "X_shown": 10.0,
+  "T": 5.0,
+  "box_halfwidth": 20.015,
+  "nx_box": 8007,
+  "nt": 2001,
+  "boundary": "periodic",
+  "box_check": "rigorous: dt = dx/2, half-width >= X + 2T + 2dx",
+  "scheme": "leapfrog, 2nd order"
+ },
+ "differences": {
+  "convention": "relative L2 difference with the NARROWER width as reference, over |x| <= 10: at t = 5 (l2_rel_diff_at_T, the convention of figures/u1d_gaussian.manifest.json), over the whole space-time window, and the largest over the saved times of the per-time value",
+  "consecutive": [
+   {
+    "widths": [
+     0.4,
+     0.2
+    ],
+    "l2_rel_diff_at_T": 0.23922859210661032,
+    "l2_rel_diff_spacetime": 0.19641045698760573,
+    "max_over_t_of_l2_rel_diff": 0.23922859210661032,
+    "t_of_max": 5.0
+   },
+   {
+    "widths": [
+     0.2,
+     0.1
+    ],
+    "l2_rel_diff_at_T": 0.07095535710479577,
+    "l2_rel_diff_spacetime": 0.07111434205892009,
+    "max_over_t_of_l2_rel_diff": 0.12362665211190746,
+    "t_of_max": 1.96
+   },
+   {
+    "widths": [
+     0.1,
+     0.05
+    ],
+    "l2_rel_diff_at_T": 0.039878372537343915,
+    "l2_rel_diff_spacetime": 0.050663224838333194,
+    "max_over_t_of_l2_rel_diff": 0.09383671748276542,
+    "t_of_max": 1.8925
+   },
+   {
+    "widths": [
+     0.05,
+     0.025
+    ],
+    "l2_rel_diff_at_T": 0.019093245982427422,
+    "l2_rel_diff_spacetime": 0.02360064754327622,
+    "max_over_t_of_l2_rel_diff": 0.03853593869696916,
+    "t_of_max": 1.4025
+   }
+  ],
+  "against_0.025": [
+   {
+    "widths": [
+     0.4,
+     0.025
+    ],
+    "l2_rel_diff_at_T": 0.28990759084754425,
+    "l2_rel_diff_spacetime": 0.24816701580508876,
+    "max_over_t_of_l2_rel_diff": 0.3191378540916976,
+    "t_of_max": 0.6950000000000001
+   },
+   {
+    "widths": [
+     0.2,
+     0.025
+    ],
+    "l2_rel_diff_at_T": 0.10268943028171125,
+    "l2_rel_diff_spacetime": 0.12521588413173032,
+    "max_over_t_of_l2_rel_diff": 0.2453671374621303,
+    "t_of_max": 1.9125
+   },
+   {
+    "widths": [
+     0.1,
+     0.025
+    ],
+    "l2_rel_diff_at_T": 0.05808721986699568,
+    "l2_rel_diff_spacetime": 0.07349644286097619,
+    "max_over_t_of_l2_rel_diff": 0.12951293307664605,
+    "t_of_max": 1.8825
+   },
+   {
+    "widths": [
+     0.05,
+     0.025
+    ],
+    "l2_rel_diff_at_T": 0.019093245982427422,
+    "l2_rel_diff_spacetime": 0.02360064754327622,
+    "max_over_t_of_l2_rel_diff": 0.03853593869696916,
+    "t_of_max": 1.4025
+   }
+  ],
+  "scope": "one seed, one grid, Gaussian regularisation; successive differences of one sample, not a limit and not a rate"
+ },
+ "successive_percent_at_t5": {
+  "0.4 vs 0.2": 23.92,
+  "0.2 vs 0.1": 7.1,
+  "0.1 vs 0.05": 3.99,
+  "0.05 vs 0.025": 1.91
+ },
+ "successive_percent_spacetime": {
+  "0.4 vs 0.2": 19.64,
+  "0.2 vs 0.1": 7.11,
+  "0.1 vs 0.05": 5.07,
+  "0.05 vs 0.025": 2.36
+ },
+ "successive_percent_max_over_t": {
+  "0.4 vs 0.2": 23.92,
+  "0.2 vs 0.1": 12.36,
+  "0.1 vs 0.05": 9.38,
+  "0.05 vs 0.025": 3.85
+ },
+ "against_0.025_percent_at_t5": {
+  "0.4 vs 0.025": 28.99,
+  "0.2 vs 0.025": 10.27,
+  "0.1 vs 0.025": 5.81,
+  "0.05 vs 0.025": 1.91
+ },
+ "embedding_report": {
+  "0.4": {
+   "time_M": 8000,
+   "space_M": 32024,
+   "time_min_over_max": -5.2246378973782545e-08,
+   "space_min_over_max": -7.59603955393367e-12,
+   "time_clip_cov_error": 1.3138011491398467e-07,
+   "space_clip_cov_error": 1.2967943164793755e-10
+  },
+  "0.2": {
+   "time_M": 8000,
+   "space_M": 32024,
+   "time_min_over_max": -2.6008551326653385e-09,
+   "space_min_over_max": -1.122790951374763e-12,
+   "time_clip_cov_error": 7.945719441867562e-09,
+   "space_clip_cov_error": 8.392107310599809e-11
+  },
+  "0.1": {
+   "time_M": 8000,
+   "space_M": 32024,
+   "time_min_over_max": -1.2432394877005466e-10,
+   "space_min_over_max": -5.650270386604543e-13,
+   "time_clip_cov_error": 6.065903459725245e-10,
+   "space_clip_cov_error": 6.807420618813612e-11
+  },
+  "0.05": {
+   "time_M": 8000,
+   "space_M": 32024,
+   "time_min_over_max": -7.635572028314945e-12,
+   "space_min_over_max": -3.673350436103869e-13,
+   "time_clip_cov_error": 9.844188438308124e-11,
+   "space_clip_cov_error": 4.853474824750802e-11
+  },
+  "0.025": {
+   "time_M": 8000,
+   "space_M": 32024,
+   "time_min_over_max": -1.1200473884702588e-12,
+   "space_min_over_max": -2.4459975129800314e-13,
+   "time_clip_cov_error": 4.9144757657780974e-11,
+   "space_clip_cov_error": 2.8881472643577266e-11
+  }
+ },
+ "two_width_cross_covariance_error": {
+  "target": "in each coordinate the kernel smoothed by the Gaussian of variance sigma_1^2 + sigma_2^2",
+  "pairs": {
+   "0.4 with 0.2": {
+    "time_rel_error": 2.4271616975980327e-05,
+    "space_rel_error": 9.115582120217072e-08,
+    "product_rel_error": 2.4276421330509675e-05
+   },
+   "0.4 with 0.1": {
+    "time_rel_error": 0.00010135437547086445,
+    "space_rel_error": 9.98073227332382e-07,
+    "product_rel_error": 0.00010148714103530931
+   },
+   "0.4 with 0.05": {
+    "time_rel_error": 0.0001791210516591159,
+    "space_rel_error": 2.8394463013290444e-06,
+    "product_rel_error": 0.00017959215284131977
+   },
+   "0.4 with 0.025": {
+    "time_rel_error": 0.0002266351284959807,
+    "space_rel_error": 5.542710585547368e-06,
+    "product_rel_error": 0.00022755184826964421
+   },
+   "0.2 with 0.1": {
+    "time_rel_error": 3.3826190556606232e-06,
+    "space_rel_error": 2.3467041057865516e-08,
+    "product_rel_error": 3.3840604293007855e-06
+   },
+   "0.2 with 0.05": {
+    "time_rel_error": 1.946799028140751e-05,
+    "space_rel_error": 4.5749182274524266e-07,
+    "product_rel_error": 1.9522067467509305e-05
+   },
+   "0.2 with 0.025": {
+    "time_rel_error": 3.899357318303745e-05,
+    "space_rel_error": 2.0316302347518446e-06,
+    "product_rel_error": 3.92310589402416e-05
+   },
+   "0.1 with 0.05": {
+    "time_rel_error": 5.352413130126136e-07,
+    "space_rel_error": 2.4666099441622715e-08,
+    "product_rel_error": 5.362496045863864e-07
+   },
+   "0.1 with 0.025": {
+    "time_rel_error": 4.261695008476798e-06,
+    "space_rel_error": 4.6002596701707783e-07,
+    "product_rel_error": 4.299919917695082e-06
+   },
+   "0.05 with 0.025": {
+    "time_rel_error": 9.134622450790031e-08,
+    "space_rel_error": 2.4600881378192692e-08,
+    "product_rel_error": 9.201782016484037e-08
+   }
+  }
+ },
+ "sigma_x_over_dx": {
+  "0.4": 80.0,
+  "0.2": 40.0,
+  "0.1": 20.0,
+  "0.05": 10.0,
+  "0.025": 5.0
+ },
+ "sigma_over_dt": {
+  "0.4": 160.0,
+  "0.2": 80.0,
+  "0.1": 40.0,
+  "0.05": 20.0,
+  "0.025": 10.0
+ },
+ "colour": {
+  "scale": "frame 6's: asinh(u - 1), TwoSlopeNorm centred at u = 1, limits from the two widths drawn in frame 6 (0.05 and 0.4)",
+  "limits_asinh": [
+   -3.9673970688521227,
+   8.240621574104877
+  ],
+  "fraction_of_pixels_outside_the_scale": {
+   "0.4": 0.0,
+   "0.2": 0.0,
+   "0.1": 0.0,
+   "0.05": 0.0,
+   "0.025": 0.00047439414509191293
+  }
+ },
+ "files": {
+  "series": "figures/u1d_gaussian_eps_series.png",
+  "single": [
+   "figures/u1d_gaussian_eps_0p4.png",
+   "figures/u1d_gaussian_eps_0p2.png",
+   "figures/u1d_gaussian_eps_0p1.png",
+   "figures/u1d_gaussian_eps_0p05.png",
+   "figures/u1d_gaussian_eps_0p025.png"
+  ]
+ },
+ "u_at_T": {
+  "0.4": {
+   "min": -2.2738212587987285,
+   "max": 1160.4729593019229
+  },
+  "0.2": {
+   "min": -3.9059206624681337,
+   "max": 1649.9916984662523
+  },
+  "0.1": {
+   "min": -4.926940356759944,
+   "max": 1852.080540780202
+  },
+  "0.05": {
+   "min": -6.379148313492886,
+   "max": 1896.9481283898454
+  },
+  "0.025": {
+   "min": -7.07666595645329,
+   "max": 1918.29736938432
+  }
+ },
+ "commit": "37310f8956249e8a5eeb6c4a56bac25e29354bcc",
+ "tree_dirty": false,
+ "commit_read": "at the start of the run",
+ "versions": {
+  "python": "3.10.6",
+  "numpy": "1.25.2",
+  "scipy": "1.9.3",
+  "matplotlib": "3.6.2"
+ },
+ "host_cores_used": 16,
+ "seconds": 58
+}

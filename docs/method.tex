@@ -1,0 +1,571 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage[hidelinks]{hyperref}
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\file}[1]{\texttt{#1}}
+\setlength{\emergencystretch}{4em}
+
+\title{Simulating the Stratonovich wave equation with Riesz-type noise:\\
+the method, the checks, and what is not established}
+\author{stratonovich-wave-simulations}
+\date{Method note for the repository; numbers refer to files in the repository}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+  We describe how the repository simulates the wave equation $\partial_t^2 u = \Delta u + u\dot W$
+  with $u(0,\cdot)=1$, $\partial_t u(0,\cdot)=0$ in space dimensions one and two, driven by a
+  Gaussian noise with covariance $|s-t|^{-\alpha_0}|x-y|^{-\alpha}$, $\alpha=\alpha_0=1/2$,
+  regularised at a positive width; how the noise is sampled; the numerical scheme; how the
+  second moment of the Wick (Skorohod) solution of the same regularised equation is computed;
+  the checks with their numbers; and what the computations do not establish. The note cites
+  simulation records and figure manifests throughout. The simulations illustrate the model; they do not test the
+  theorems of the book~\cite{chen:26:stratonovich}.
+\end{abstract}
+
+\section{The equation and its two interpretations}\label{S:equation}
+
+Let $\dot W$ be a centred Gaussian noise on $\R_+\times\R^d$, $d\in\{1,2\}$, with
+\begin{equation}\label{E:cov}
+  \E\big[\dot W(s,x)\dot W(t,y)\big] = |s-t|^{-\alpha_0}\,|x-y|^{-\alpha},
+  \qquad \alpha=\alpha_0=\tfrac12,
+\end{equation}
+amplitude one, as in the book's displayed covariance. We consider
+\begin{equation}\label{E:wave}
+  \partial_t^2 u = \Delta u + u\,\dot W,\qquad u(0,x)=1,\qquad \partial_t u(0,x)=0.
+\end{equation}
+Let $G$ be the fundamental solution of the wave operator; in $d=1$,
+$G(t,x)=\tfrac12\mathbf 1_{\{|x|<t\}}$. For a noise field smoothed at fixed positive widths,
+iterating the mild form gives the chaos-type series
+\begin{equation}\label{E:series}
+  \begin{gathered}
+    u(t,x)=\sum_{n\ge0}X_n(t,x),\\
+    X_n(t,x)=\int_{0<s_1<\dots<s_n<t}\int_{(\R^d)^n}\prod_{k=1}^n
+    \Big[G(s_{k+1}-s_k,y_{k+1}-y_k)\,\dot W(s_k,y_k)\Big]\,\dd y\,\dd s,
+  \end{gathered}
+\end{equation}
+with $(s_{n+1},y_{n+1})=(t,x)$ and $X_0=1$.
+
+\paragraph{Ordinary (Stratonovich) product.} For a smooth noise, \eqref{E:series} with the
+ordinary product of the noise values is the pathwise solution of \eqref{E:wave}. The
+book~\cite{chen:26:stratonovich} constructs the Stratonovich solution by taking its stated
+regularisation widths to zero. Here we solve equations at positive widths, including a separate
+Gaussian regularisation that is not the book's; every reported simulation of the Riesz-noise
+model in this repository solves the \emph{regularised} equation at a stated positive width, and
+none takes a limit; the time-covariance pictures (Figure~\ref{Fig:time-kernels}) are evaluated from formulas.
+
+\paragraph{Wick (Skorohod) product.} The Skorohod solution replaces each product of noise values
+in \eqref{E:series} by its Wick product: $u_{\mathrm{Sk}}=\sum_n {:}X_n{:}$, the $n$-th term in
+the $n$-th Wiener chaos. Equivalently, $u_{\mathrm{Sk}}$ solves the mild equation with a Skorohod
+(divergence) integral. The two solutions of the same regularised equation differ already at
+order two in the noise amplitude: with $X_1$ Gaussian and $\E X_2$ the inside-chain pairing,
+\begin{equation}\label{E:order-two}
+  \begin{aligned}
+    \E u^2 &= 1 + \E X_1^2 + 2\E X_2 + \cdots, &\qquad \E u &= 1 + \E X_2 + \cdots,\\
+    \E u_{\mathrm{Sk}}^2 &= 1 + \E X_1^2 + \cdots, & \E u_{\mathrm{Sk}} &= 1.
+  \end{aligned}
+\end{equation}
+In dimension one, with $G(t,x)=\tfrac12\mathbf 1_{\{|x|<t\}}$, the two coefficients
+$\E X_1^2$ and $\E X_2$ at a positive width are computed by quadrature in
+\file{strwave/moments.py}:
+\begin{equation}\label{E:coefficients}
+  \E X_2 = \int_0^t k_t(v)\,K(v)\,\frac{(t-v)^2}{2}\,\dd v,\quad K(v)=\int_0^v k_x(w)\,\dd w,
+  \qquad
+  \E X_1^2 = \int_0^t\!\!\int_0^t k_t(a-b)\,\Phi(a,b)\,\dd a\,\dd b,
+\end{equation}
+with $\Phi(a,b)=\tfrac14\int k_x(w)\,\big|[-a,a]\cap[w-b,w+b]\big|\,\dd w$ and $k_t,k_x$ the
+regularised time and space covariances of Section~\ref{S:noise}. At width zero these reduce to the
+book's formulas (equation \texttt{E:riesz-two} of the book; \file{tests/test\_moments.py}).
+
+\section{The regularised noise}\label{S:noise}
+
+A factor smoothed by a Gaussian mollifier of variance $v$ has covariance
+\begin{equation}\label{E:kav}
+  k_{a,v}(r) = \big(|\cdot|^{-a}*p_{2v}\big)(r) = \E\big|r+\sqrt{2v}\,Z\big|^{-a},
+\end{equation}
+$Z$ standard normal in $\R^d$, $p_v$ the centred Gaussian density of covariance $vI$. For
+$0<a<1$ and $s=\sqrt{2v}$,
+\begin{equation}\label{E:kav-closed}
+  \begin{aligned}
+    d=1:&\quad k_{a,v}(r)=\frac{s^{-a}2^{-a/2}\Gamma(\frac{1-a}{2})}{\sqrt\pi}\,
+    {}_1F_1\big(\tfrac a2;\tfrac12;-\tfrac{r^2}{2s^2}\big),\\
+    d=2:&\quad k_{a,v}(x)=s^{-a}2^{-a/2}\Gamma(1-\tfrac a2)\,
+    {}_1F_1\big(\tfrac a2;1;-\tfrac{|x|^2}{2s^2}\big),
+  \end{aligned}
+\end{equation}
+evaluated by the large-argument series beyond $r^2/(2s^2)=600$
+(\file{strwave/covariance.py}). Two regularisations are implemented, named by what they do in
+time.
+
+\paragraph{The book's regularisation} (equation \texttt{E:pairing-source-covariance} of the
+book). In time, the Laplace representation
+$|u|^{-a}=\Gamma(a)^{-1}\int_0^\infty e^{-\lambda|u|}\lambda^{a-1}\,\dd\lambda$ is cut at
+$\lambda=1/\delta$:
+\begin{equation}\label{E:kappa}
+  \kappa_\delta(u)=\frac{1}{\Gamma(a)}\int_0^{1/\delta}e^{-\lambda|u|}\lambda^{a-1}\,\dd\lambda
+  =|u|^{-a}P\big(a,|u|/\delta\big),\qquad \kappa_\delta(0)=\frac{\delta^{-a}}{\Gamma(a+1)},
+\end{equation}
+$P$ the regularised lower incomplete gamma function; for $a=\frac12$,
+$\kappa_\delta(u)=\operatorname{erf}(\sqrt{|u|/\delta})/\sqrt{|u|}$. This is a mixture of
+exponential covariances, so the time path is continuous but not differentiable at every
+$\delta>0$. In space, $\dot W$ is convolved with $p_\varepsilon$, so the spatial covariance is
+$k_{\alpha,\varepsilon}$. A width $\sigma$ means $\delta=\sigma$, $\varepsilon=\sigma^2$ unless
+stated. The realised covariance is $\kappa_\delta(s-t)\,k_{\alpha,\varepsilon}(x-y)$.
+
+\paragraph{The Gaussian regularisation.} $\dot W$, extended as a stationary field to the whole
+line in time, is convolved with Gaussian mollifiers of standard deviation $\sigma$ in $t$ and in $x$ (written $\varepsilon$ on the pictures, whose
+fields are $u_\varepsilon$); the realised covariance is
+$k_{\alpha_0,\sigma^2}(s-t)\,k_{\alpha,\sigma^2}(x-y)$. It is smooth in time and is \emph{not}
+the book's regularisation in time. The pictures \file{figures/u1d\_gaussian\_with\_noise.png}
+(Figure~\ref{Fig:with-noise}), \file{figures/u2d\_gaussian.png} and the
+Skorohod comparison of Section~\ref{S:skorohod} use it.
+
+\paragraph{The two time covariances side by side.} Divided by $|u|^{-1/2}$, both smoothed
+time covariances are functions of $|u|$ over the width alone (largest observed absolute
+discrepancy across widths $1.33\times10^{-15}$, on $1201$ points of $0\le|u|/\text{width}\le6$ at
+the five widths of each series): $P(\frac12,|u|/\delta)=\operatorname{erf}(\sqrt{|u|/\delta})$ for
+the book's cutoff, which increases to one and never exceeds it, so $\kappa_\delta\le|u|^{-1/2}$;
+and, for the Gaussian of standard deviation $\varepsilon$, a function that, on
+$0\le|u|/\varepsilon\le6$, crosses one near $|u|/\varepsilon=0.510$ and peaks at about $1.374$ near
+$|u|/\varepsilon=1.587$. $\kappa_\delta(0)\,\delta^{1/2}=1/\Gamma(\frac32)\approx1.128$.
+At the tested lags and widths, each closed form agrees with direct quadrature of its defining
+integral to a relative
+$4\times10^{-10}$ or better (\file{figures/time\_kernels.manifest.json}; pictures
+\file{figures/time\_kernel\_book\_cutoffs.png} and \file{figures/time\_kernel\_ratio.png}).
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.4\textwidth]{../figures/time_kernel_ratio.png}
+  \caption{The two smoothed time covariances divided by $|u|^{-1/2}$, as functions of the time
+    lag over the width: the book's cutoff, $\operatorname{erf}(\sqrt{|u|/\delta})$, stays below
+    one; on the plotted interval $0\le|u|/\varepsilon\le6$, the ratio for the Gaussian mollifier
+    of standard deviation $\varepsilon$ crosses one near $0.510$ and peaks at about $1.374$, near
+    $1.587$. Both ratios are extended continuously to zero at lag zero. No wave is solved
+    (\file{figures/time\_kernels.manifest.json}).}\label{Fig:time-kernels}
+\end{figure}
+
+\paragraph{One realisation at two widths.} Pictures at several widths use one coupled draw.
+For the book's regularisation, the target joint law is
+\begin{equation}\label{E:joint-book}
+  \operatorname{Cov}\big(W_i(s,x),W_j(t,y)\big)=\kappa_{\max(\delta_i,\delta_j)}(s-t)\,
+  k_{\alpha,(\varepsilon_i+\varepsilon_j)/2}(x-y).
+\end{equation}
+In time the coarsest field is drawn and independent Laplace bands
+$\kappa_{\delta_{\rm small}}-\kappa_{\delta_{\rm large}}$ are added between consecutive cutoffs;
+in space the field at the smallest $\varepsilon$ is convolved further with the heat kernel
+(\file{strwave/noise.py}, \texttt{coupled\_family\_1d}, \texttt{coupled\_family\_2d}). For the
+Gaussian regularisation, one Fourier white noise is weighted by the square roots of the spectra
+at each width, so the cross covariance is the circulant with eigenvalues
+$\sqrt{\lambda^{(1)}\lambda^{(2)}}$; its error against the continuum target
+$k_{\cdot,(v_1+v_2)/2}$ is recorded in each manifest
+(\texttt{fourier\_pair\_cross\_error}).
+
+\section{Sampling}\label{S:sampling}
+
+\paragraph{Circulant embedding.} On a grid of $n$ points with step $h$, a stationary covariance
+$c$ is embedded in a circulant of size $M\ge2(n-1)$: the first row is $c(\min(j,M-j)h)$,
+$j=0,\dots,M-1$, with eigenvalues $\lambda=\mathrm{FFT}(c)$. In two variables $(t,x)$ the
+covariance is a product, so the embedding is the tensor product and a sample is
+\begin{equation}\label{E:sample}
+  W=\operatorname{Re}\,\mathrm{FFT}_2\Big(\xi\,\sqrt{\lambda_t/M_t}\otimes\sqrt{\lambda_x/M_x}\Big)
+  \Big|_{n_t\times n_x},\qquad \xi=Z_1+iZ_2,
+\end{equation}
+$Z_1,Z_2$ independent standard Gaussian arrays; real and imaginary parts give two independent
+fields. We take $M=2\lceil 2(n-1)\rceil$ (pad two) in $d=1$; in $d=2$ the spatial embedding is
+radial with pad three: on an $n\times n$ square grid the used lags are vectors of length up to
+$R=\sqrt2\,(n-1)h$.
+
+\paragraph{Continuation, clipping, recorded error.} Beyond the largest used lag ($R=(n-1)h$ in
+one variable, $R=\sqrt2\,(n-1)h$ for the radial embedding in $d=2$) the first row carries a
+quartic continuation that matches the value at $R$ and finite-difference approximations (central
+differences with step $10^{-3}R$) of the first and second derivatives there, with first and third
+derivative zero at $Mh/2$; in $d=2$ it is constant beyond $Mh/2$, in the corners of the torus.
+Negative eigenvalues that remain are set to zero; the \emph{recorded covariance error} is the
+largest deviation, on the used lags, of the covariance implied by the clipped spectrum from the
+target, relative to the variance. It concerns the law of one field (one width); the joint law
+of two widths is a separate approximation with its own recorded error (Section~\ref{S:noise} and
+below). Runs stop if it
+exceeds a stated tolerance ($10^{-5}$ for the pictures, $10^{-6}$ for the Skorohod comparison).
+On the grids of \file{results/M1.md}~(b) the recorded errors are at most $3.5\times10^{-16}$ in
+time and $8.4\times10^{-11}$ in space, against up to $8.6\times10^{-6}$ without the
+continuation; the manifests of the Gaussian pictures record up to $1.3\times10^{-7}$
+(\file{figures/u1d\_gaussian.manifest.json}).
+
+\paragraph{Grid coupling.} Grid refinements draw the noise on the finest grid and restrict it
+(every second point and time level): the restriction inherits the fine-grid law at the retained
+points, so its covariance there is the target up to the fine grid's recorded error.
+
+\paragraph{Time in $d=2$.} For the book's regularisation in $d=2$, time is sampled with the
+symmetric square root of the $n_t\times n_t$ time covariance and space by the radial embedding.
+For the Gaussian pair in $d=2$, time uses rows of the circulant square root
+$r=\mathrm{IFFT}(\sqrt{\lambda_t})$, $A_{km}=r_{(k-m)\bmod M_t}$, and the two widths share the
+white noise; the cross-covariance errors are $2.1\times10^{-6}$ (time), $3.7\times10^{-6}$ (space)
+and $4.1\times10^{-6}$ (product) (\file{figures/u2d\_gaussian.manifest.json}).
+
+\section{The scheme}\label{S:scheme}
+
+The leapfrog scheme for \eqref{E:wave} with potential $V=\dot W$ on the grid is
+\begin{equation}\label{E:leapfrog}
+  u^{n+1}=2u^n-u^{n-1}+\Delta t^2\big(D_h u^n+V^n u^n\big),\qquad
+  u^1=u^0+\tfrac{\Delta t^2}{2}\big(D_h u^0+V^0u^0\big),
+\end{equation}
+$D_h$ the three-point (five-point in $d=2$) Laplacian with periodic wrap (\file{strwave/wave.py});
+many runs use $\Delta t=h/2$, and runs with a smaller step state it. For smooth potentials the scheme is formally second order in $\Delta t$
+and $h$, with observed orders $1.98$ to $2.00$ on the exact solutions in $d=1$
+(\file{results/M1.md}, a); with the
+rough regularised noise the recorded refinement in $d=2$ has observed order about $0.6$
+(\file{results/M3\_d2.md}, c).
+
+\paragraph{The box and the domain of dependence.} One step moves information by one cell, so
+the numerical domain of dependence has speed $h/\Delta t$. The values on $|x_i|\le X$ up to time
+$T$ are unaffected by the wrap, bit for bit, when the half-width of the computational box is at
+least $X+(h/\Delta t)T+2h$ (\texttt{box\_halfwidth}), that is $X+2T+2h$ for $\Delta t=h/2$. The
+runs of the book's regularisation with $\Delta t<h/2$ use smaller boxes that this bound does
+not cover: the one-dimensional book-cutoff picture is computed on $X+T+2$, and its manifest
+compares the final-time profile with the same noise on a box smaller by $1$ on each side (zero
+change on the shown window); the $\delta$ studies compute the reported profiles on $X+T+3$
+(rounded up to the grid: half-widths $11$ at $T=4$ and $9$ at $T=2$, $X=4$) and compare, at the
+smallest cutoff and the final time, with the same noise restricted to the smaller box $X+T+1$
+(all recorded changes zero); the matched cutoff grid check of Section~\ref{S:checks} (item 5)
+uses $X+T+2$ and records no box check.
+
+\paragraph{Complex potentials.} The same recurrence runs in complex arithmetic when $V$ is
+complex. On real input the complex run equals the real run exactly
+(\file{tests/test\_wick.py}).
+
+\section{The Skorohod second moment}\label{S:skorohod}
+
+\paragraph{The identity.} Let $W_1,W_2$ be independent copies of the regularised noise, with
+covariance $K$, and $\eta=(W_1+iW_2)/\sqrt2$. Then
+\begin{equation}\label{E:eta}
+  \E[\eta(a)\eta(b)]=0,\qquad \E\big[\eta(a)\overline{\eta(b)}\big]=K(a,b).
+\end{equation}
+Write $u(\eta)=\sum_nX_n(\eta)$ for the pathwise solution driven by the complex potential $\eta$,
+with $X_n$ homogeneous of degree $n$. By Wick's formula for the Gaussian family
+$\{\eta,\bar\eta\}$, in $\E[X_n(\eta)\overline{X_m(\eta)}]$ only pairings of an $\eta$ with an
+$\bar\eta$ survive; there are none unless $n=m$, and for $n=m$ they reproduce the chaos norm of
+${:}X_n{:}(W)$. Hence
+\begin{equation}\label{E:identity}
+  \E\big[u(\eta)(t,x)\,\overline{u(\eta)(s,y)}\big]=\E\big[u_{\mathrm{Sk}}(t,x)\,u_{\mathrm{Sk}}(s,y)\big],
+  \qquad \E\,u(\eta)=1.
+\end{equation}
+At fixed positive width the series converge absolutely in $L^2$. The regularised field is
+Gaussian with pointwise standard deviation at most $\sigma_K<\infty$, so by H\"older and the
+Gaussian moments, for any $n$ space-time points,
+\begin{equation}\label{E:Lp}
+  \Big\|\prod_{k=1}^n W(a_k)\Big\|_{L^2}\le\prod_{k=1}^n\|W(a_k)\|_{L^{2n}}
+  \le\big(\sigma_K\sqrt{2n}\big)^n,
+\end{equation}
+and the same holds for the complex field $\eta$; the ordered Green kernel in $d=1$ has mass
+$t^{2n}/(2n)!$, and $(\sigma_K\sqrt{2n})^n t^{2n}/(2n)!$ is summable. This justifies the
+interchange of sums and expectations above, and
+the Wick series is the Skorohod mild solution of the regularised equation. On a fixed grid the
+statement is algebraic: the leapfrog recurrence is a polynomial in the noise values, and
+\eqref{E:identity} holds for it exactly. This argument was checked by an independent review at
+fixed positive widths; it supplies nothing about the limit of vanishing width.
+
+\paragraph{What is computed.} The complex field $u(\eta)$ is a device for the second moment: it
+is \emph{not} a sample of the Skorohod solution, and what is computed belongs to the
+\emph{regularised} equation. One seed group is one draw of $(W_1,W_2)$; its observation averages
+over the window $|x|\le X$ (by stationarity) and over the copies of the draw: $u^2$ over
+$W_1,-W_1,W_2,-W_2$ for the ordinary moment; $|u|^2$ over $\eta,-\eta,i\eta,-i\eta$ for the Wick
+moment. The copies have the same law as the original, so the averages are unbiased; standard
+errors are across groups only (\file{strwave/wick.py}). The rotations cancel the orders not
+divisible by four in the mean of $u(\eta)$, so $\E u(\eta)=1$ is tested without them.
+
+\paragraph{Tests.} At $t=0.3$ with Gaussian smoothing $0.05$ (150 groups,
+\file{tests/test\_wick.py}), the ratio of the Monte Carlo excess to the corresponding
+order-two coefficient is $0.993\pm0.032$ (ordinary, against $\E X_1^2+2\E X_2$) and
+$0.989\pm0.033$ (Wick, against $\E X_1^2$); the ratio of the paired difference to $2\E X_2$ is
+$1.003\pm0.030$; $\E u(\eta)-1$ without rotations is $0.005\pm0.006$ (real part) and
+$0.002\pm0.007$ (imaginary part), one standard error. The test asserts the moment comparisons
+within four standard errors plus a margin of one percent: for each excess, one percent of its
+own coefficient; for the paired difference, whose benchmark is $2\E X_2$, one percent of the
+ordinary coefficient $\E X_1^2+2\E X_2$. The unrotated mean is asserted within four standard
+errors for each component.
+
+\paragraph{The comparison run.} Gaussian smoothing of standard deviation $0.05$ in $t$ and $x$,
+$d=1$, $h=0.01$, $\Delta t=0.005$, window $|x|\le10$, two independent batches of 1000 seed groups
+(seeds $3\,000\,000$--$3\,000\,999$ and $4\,000\,000$--$4\,000\,999$). The data design (model,
+grid, window, report times, groups, seeds, grid check) and the first form of the diagnostic were
+written to \file{results/m4\_skorohod\_1d\_plan.json} and committed before the runs. The final
+time $T=3$, the list of report times and the logarithmic axis were chosen from a pilot of 60
+groups on disjoint seeds ($9\,000\,000$--$9\,000\,059$), whose numbers are not reported. The
+diagnostic, in time
+order, requires the relative standard error of both excesses $a=\E u^2-1$ and
+$b=\E u_{\mathrm{Sk}}^2-1$ to be below $5\%$; it passes up to $t=2.6$ in batch A and $t=2.7$ in
+batch B. It is a statement about the observed sample, not a tail bound. In batch A, one standard
+error:
+\begin{center}
+\begin{tabular}{ccccc}
+  \toprule
+  $t$ & $a$ & $b$ & $a-b$ (paired) & order two: $\E X_1^2+2\E X_2$, $\E X_1^2$\\
+  \midrule
+  0.5 & $0.2792\pm0.0021$ & $0.1980\pm0.0016$ & $0.0813\pm0.0006$ & $0.2743$, $0.1974$\\
+  1.0 & $2.872\pm0.034$ & $1.835\pm0.021$ & $1.037\pm0.013$ & $2.315$, $1.665$\\
+  1.5 & $15.93\pm0.27$ & $8.08\pm0.12$ & $7.86\pm0.16$ & $7.92$, $5.69$\\
+  2.0 & $82.2\pm2.2$ & $29.8\pm0.6$ & $52.4\pm1.6$ & $18.9$, $13.6$\\
+  \bottomrule
+\end{tabular}
+\end{center}
+(\file{results/M4\_skorohod\_1d.md}, \file{figures/skorohod\_vs\_stratonovich\_1d.manifest.json}).
+The analysis rules were fixed in writing before any result and audited; they are stated in the
+block \texttt{ANALYSIS} of \file{scripts/m4\_report\_1d.py} (and recorded in the manifest),
+which applies them to the stored per-group arrays; the plan file is unchanged. No estimated excess is non-positive at a positive time. In both batches the
+ordinary-product estimate is higher at every shown time, and $a-b$ is at least about $17.9$ of
+its estimated standard errors. Batch B lies above batch A at every shown time by $0.73$ to $2.16$
+combined estimated standard errors (largest $2.160$: $a$ at $t=1.9$). This common direction is an
+observation; because the same seed groups enter every time, the time summaries are correlated,
+and the repeated times do not establish a single cause. The check at three combined estimated
+standard errors passes at every shown time; the condition at two, which governs the word
+``separate'', fails at eight of the 26 shown times ($t=0.3$, $0.5$ and $1.6$--$2.1$). Both are
+prespecified descriptive screens at correlated times, not adjusted for the many times and
+quantities. The largest share of one seed group in the sum of the per-group second-moment
+observations is $3.22\%$ (ordinary) and $1.23\%$ (Wick) in batch A, $2.60\%$ and $1.03\%$ in
+batch B, all at $t=2.6$. The pointwise bands are at most about $0.086$ (ordinary) and about
+$0.052$ (Wick) decade wide, and no endpoint is non-positive. The check $\E u(\eta)=1$ without rotations
+deviates by at most $1.09$ standard errors in batch A and $2.94$ in batch B; an independent
+review found that the signed linear response to the regenerated mean of the input fields
+accounts for most of the latter's early imaginary excursion: the mean of the $W_2$ fields of
+batch B over the window up to $t=0.5$ is about $2.66$ standard errors below zero, and its linear
+response gives $-0.01243$ and $-0.01707$ at $t=0.5$ and $0.6$ against the observed $-0.01285$ and
+$-0.01787$; that review found no evidence of a defect in the standard errors. On this grid
+pair, with $h$ and $\Delta t$ halved and the same noise restricted (200 groups), the tested
+refinement changes the difference $a-b$ by less than $0.2\%$
+($(|\text{shift}|+2\,\mathrm{SE})$ over the smaller batch estimate of $a-b$ is about $0.0018$ at
+most over the shown times, against $1/5$; \file{results/m4\_skorohod\_1d\_gridcheck.json}). These
+are paired mean shifts of the estimated gap at the checked times; the independent review found
+the shift at $t=0.1$, $5.417\times10^{-7}$, close to the fine-minus-base shift of the discrete
+order-two inside-chain term, $5.507\times10^{-7}$. One matched refinement is not a bound against
+the continuum.
+
+\paragraph{A sample of the Skorohod solution (assessment).} Wick ordering is an average over an
+independent copy: ${:}P{:}(W)=\E'[P(W+iW')]$, the multivariate form of
+$H_n(x)=\E[(x+iY)^n]$. Hence $u_{\mathrm{Sk}}(W)=\E'[u(W+iW')]$, computable by an inner Monte
+Carlo for each $W$. This was assessed for ONE outer draw $W$ on the grid above, with $T=2$ and
+nested inner samples of $M=64$, $256$ and $1024$ copies (\file{results/m4\_sample\_assess\_1d.json};
+the largest took 7 minutes on 16 threads). The reported measure is a ratio: its numerator is the
+spatial $L^2$ norm over the window of the pointwise complex root-mean-square Monte Carlo error of
+the inner mean (both real and imaginary variance), its denominator the $L^2$ norm of the
+estimated \emph{real} profile difference $u(W)-\operatorname{Re}\widehat{u}_{\mathrm{Sk}}(W)$. With
+$M=1024$ it is $36\%$, $13\%$, $8\%$ and $6\%$ at $t=0.5$, $1$, $1.5$, $2$ for this draw. For a
+fixed conditional variance the numerator scales like $M^{-1/2}$; the reported ratio also has an
+estimated denominator. The mean difference over the window, $0.038$, $0.31$, $0.88$, $1.80$, may be
+set beside the unconditional order-two benchmark $\E X_2(t)=0.039$, $0.33$, $1.11$, $2.65$. For
+this draw and these four times, the measured percentages are what is known about feasibility;
+the route was not pursued further.
+
+\section{The pictures}\label{S:pictures}
+
+Each heat map (Figures~\ref{Fig:with-noise}--\ref{Fig:u2d}) shows one realisation of the
+\emph{regularised} equation: the first seed of its run, not selected. Figure~\ref{Fig:skorohod}
+is a Monte Carlo estimate over 1000 seed groups, and Figure~\ref{Fig:time-kernels} is evaluated
+from formulas. Each manifest in \file{figures/} records what applies to its figure: the
+parameters, the grid, the seeds, the sampling diagnostics and the commit that made it. The
+solution heat maps colour $\operatorname{asinh}(u-1)$, linear near the initial value one and
+logarithmic far from it; the noise panel has its own scale, centred at zero. The pictures
+illustrate the model; they do not test the theorems of the book.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.75\textwidth]{../figures/u1d_gaussian_with_noise.png}
+  \caption{One sample in $d=1$ with the Gaussian regularisation (not the book's in time):
+    standard deviation $\varepsilon=0.05$ in $t$ and $x$; the smoothed noise (left) and the
+    solution $u_\varepsilon$ (right) on $|x|\le10$, $0\le t\le5$, grid $h=0.005$,
+    $\Delta t=0.0025$ (\file{figures/u1d\_gaussian\_with\_noise.png}, manifest
+    \file{figures/u1d\_gaussian.manifest.json}).}\label{Fig:with-noise}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.75\textwidth]{../figures/u1d_gaussian_eps_series.png}
+  \caption{The realisation of Figure~\ref{Fig:with-noise} at five widths
+    $\varepsilon=0.4,0.2,0.1,0.05,0.025$ of one coupled draw. The successive differences
+    (Section~\ref{S:checks}, item 4) decrease over these widths; they are differences of one
+    sample on one grid, not a limit and not a rate
+    (\file{figures/u1d\_gaussian\_eps\_series.manifest.json}).}\label{Fig:eps-series}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.75\textwidth]{../figures/u1d_book_eps_series.png}
+  \caption{The book's regularisation: one realisation at time cutoffs
+    $\delta=0.1,0.05,0.025,0.0125,0.00625$ of one coupled draw, the spatial width (the variance
+    $\varepsilon$ of Section~\ref{S:noise}, written $\epsilon$ on the picture) held at $0.0025$
+    (standard deviation $0.05$). Its successive differences are not monotone over the tested
+    cutoffs (Section~\ref{S:checks}, item 4; \file{figures/u1d\_book\_eps\_series.manifest.json}).}
+  \label{Fig:book-series}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.75\textwidth]{../figures/u2d_gaussian.png}
+  \caption{One sample in $d=2$ with the Gaussian regularisation of standard deviation $0.1$ in
+    $t$ and in both space variables, at $t=1,2,3$ on the square $|x_i|\le4$, grid $h=0.02$,
+    $\Delta t=0.01$. Against the same draw at width $0.05$ (the reference), $u$ changes over the
+    square by $6.70\%$, $4.93\%$ and $5.54\%$ (relative $L^2$ at each time, divided by the norm of
+    the width-$0.05$ profile). The three times were fixed before the run, with the rule that the
+    display stops at the first of them where this change reaches $10\%$; all three passed
+    (\file{figures/u2d\_gaussian.manifest.json}).}\label{Fig:u2d}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.75\textwidth]{../figures/skorohod_vs_stratonovich_1d.png}
+  \caption{Second moments of the ordinary and Wick products of the same Gaussian-smoothed model
+    (standard deviation $0.05$ in $t$ and $x$), $d=1$: the excess $\E u^2-1$ on a logarithmic
+    axis, Monte Carlo estimates over 1000 independent seed groups (batch A) on the grid $h=0.01$,
+    $\Delta t=0.005$, each averaged over $|x|\le10$, with pointwise bands of two estimated
+    standard errors across seed groups. The display stops at the first report time at which either
+    estimated excess is non-positive or has a relative standard error of at least $5\%$ (the
+    screen of Section~\ref{S:skorohod}); for batch A that is $t=2.7$, so the curves end at
+    $t=2.6$; dashed, the order-two approximations at this width. The
+    Wick moment comes from the identity~\eqref{E:identity}, which equates second moments and gives
+    the mean of the complex-noise solution, not a Skorohod sample (Section~\ref{S:skorohod};
+    \file{figures/skorohod\_vs\_stratonovich\_1d.manifest.json}).}
+  \label{Fig:skorohod}
+\end{figure}
+
+\clearpage
+\section{Checks}\label{S:checks}
+
+\begin{enumerate}
+  \item \emph{Solver.} Against exact solutions with constant and space-time dependent potentials,
+    observed orders $1.98$ to $2.00$; for the calibration $V=+0.7$ (solution
+    $\cosh(\sqrt{0.7}\,t)$) the relative error at the final time is $1.71\times10^{-6}$ at $n=512$
+    (\file{results/M1.md}, a). In $d=2$, \file{tests/test\_2d.py}.
+  \item \emph{Covariance.} Embedding errors as in Section~\ref{S:sampling}
+    (\file{results/M1.md}, b). Empirically, 200 samples of the book's noise at $\sigma=0.1$:
+    deviations within $2$ standard errors at every lag shown (\file{results/M1.md}, b). The
+    standard error of the empirical covariance scales like $1/\sqrt N$
+    (\file{results/covariance\_sample\_size.md}). The joint law across widths
+    \eqref{E:joint-book}: largest deviation $3.32$ standard errors over all rows of 2000 coupled
+    draws (\file{results/M1.md}, b2).
+  \item \emph{Order-two moments.} Book regularisation, $d=1$: ratio of the Monte Carlo excess
+    to the order-two coefficient at the same width, at $t=0.1$: width $0.05$ (1000 draws)
+    $1.0021\pm0.0035$ for $\E u-1$ and $1.0045\pm0.0036$ for $\E u^2-1$; width $0.025$
+    (400 draws) $1.0023\pm0.0047$ and $1.0020\pm0.0051$
+    (\file{results/M3\_small\_time\_1d.md}). In $d=2$, $\E u-1$ at $t=0.2$:
+    $1.032\pm0.053$ (\file{results/M3\_d2.md}, f).
+  \item \emph{Width sensitivity of one sample.} Gaussian regularisation, $d=1$, widths $0.05$
+    and $0.025$ of one realisation: relative $L^2$ change $1.91\%$ at $T=5$, at most $3.85\%$
+    over $t$ (\file{figures/u1d\_gaussian.manifest.json}). The same realisation at
+    $\varepsilon=0.4,0.2,0.1,0.05,0.025$ (the standard deviation of the Gaussian mollifier, one
+    coupled draw; the fields at $0.4$, $0.05$ and $0.025$ reproduce the hashes of that manifest):
+    with the narrower width as reference, the relative $L^2$ differences of consecutive widths
+    are $23.92\%$, $7.10\%$, $3.99\%$ and $1.91\%$ at $T=5$, $19.64\%$, $7.11\%$, $5.07\%$ and
+    $2.36\%$ over the space-time window, and at most $23.92\%$, $12.36\%$, $9.38\%$ and $3.85\%$
+    over $t$ (\file{figures/u1d\_gaussian\_eps\_series.manifest.json}, which also gives each
+    width against $0.025$ and the embedding and cross-covariance diagnostics). $d=2$, widths
+    $0.1$ and $0.05$:
+    $6.70\%$, $4.93\%$, $5.54\%$ at $t=1,2,3$ (\file{figures/u2d\_gaussian.manifest.json}).
+    Book regularisation, $d=1$, $\delta=0.0125$ against $0.00625$: the change at $T=5$ is one
+    difference, $30.64\%$ of the profile at the narrower width or $43.51\%$ of the profile at the
+    wider width; with the narrower width as reference it is below $10\%$ only up to $t=0.6965$
+    (\file{figures/u1d\_book\_cutoff.manifest.json}); $d=2$, widths $0.1$ against $0.05$:
+    $20.7\%$ and $43.7\%$ for seeds 0 and 1 (\file{results/M3\_d2.md}, d).
+    Under the book's regularisation, one realisation at $\delta=0.1,0.05,0.025,0.0125,0.00625$
+    with $\varepsilon=0.0025$ fixed (one coupled draw; a different realisation from the
+    three-cutoff picture, since the family draws one seed child per component, and a different
+    sample from the Gaussian series): with the narrower cutoff as reference, the consecutive
+    differences are $26.83\%$, $40.55\%$, $6.03\%$ and $46.30\%$ at $T=5$ ($27.60\%$, $66.37\%$,
+    $5.79\%$ and $32.31\%$ with the wider cutoff as reference), $28.16\%$, $43.49\%$, $13.07\%$ and
+    $36.36\%$ over the space-time window, and at most $40.70\%$, $47.57\%$, $18.70\%$ and
+    $46.30\%$ over $t$; for $(0.0125,0.00625)$ this realisation gives $46.30\%$ ($32.31\%$)
+    where the three-cutoff picture gives $30.64\%$ ($43.51\%$)
+    (\file{figures/u1d\_book\_eps\_series.manifest.json}).
+  \item \emph{Grid sensitivity.} Book regularisation, $d=1$, $\sigma=0.1$, the noise restricted
+    from the finest grid: relative $L^2$ difference $3.04\times10^{-3}$ between $h=0.005$ and
+    $0.0025$ (\file{results/M1.md}, c). The approximately $35\%$ cutoff change persists across the
+    four tested grids for one matched realisation: with seed 0
+    and $\delta=0.0125$ against $0.00625$, one realisation drawn on the grid $h=0.005$,
+    $\Delta t=0.00025$ and restricted, the change at $T=5$ is $35.09\%$ on that grid, $35.02\%$
+    with $\Delta t$ doubled alone, $35.07\%$ with $h$ doubled alone and $35.00\%$ with both; at fixed
+    cutoff the grids change $u(T)$ by at most $0.67\%$
+    (\file{results/cutoff\_grid\_check\_1d.json}). This realisation is not the plotted one (the
+    embedding depends on the grid). In $d=2$, observed order $0.6$ with relative $L^2$ difference
+    $8.4\times10^{-3}$ between $h=0.02$ and $0.01$ (\file{results/M3\_d2.md}, c).
+  \item \emph{Scaling in the time cutoff.} Book regularisation, $d=1$, eight seeds, $\delta$ from
+    $0.2$ to $0.003125$: the per-seed least-squares slope $p$ of
+    $\log\|u_\delta-u_{\delta/2}\|$ against $\log\delta$ is $0.316\pm0.041$ at $T=2$ and
+    $0.203\pm0.093$ at $T=4$ (\file{results/cutoff\_dependence.md}). These slopes summarise
+    absolute differences over the tested widths at $T=2$ and $4$; they are compatible with the
+    heuristic $p=(1-\alpha_0)/2=\frac14$ over that range. They do not establish a rate, do not
+    exclude any limiting exponent, and say nothing about the existence or failure of a
+    width-zero limit.
+\end{enumerate}
+
+\section{What is not established}\label{S:not}
+
+\begin{itemize}
+  \item \emph{Nothing about the limit as the width vanishes} for the book's regularisation:
+    for one sample, halving $\delta$ from $0.0125$ to $0.00625$ changes the profile at $T=5$ by
+    $30.64\%$ of the narrower-width profile ($43.51\%$ of the wider-width one), and the fitted
+    slopes over the tested widths establish no rate (Section~\ref{S:checks}, items 4 and 6).
+  \item \emph{The width series is not a limit.} The decreasing differences of the
+    $\varepsilon$-series (Section~\ref{S:checks}, item 4) are for the Gaussian regularisation,
+    one seed and one grid; they are successive differences of one sample, not a limit and not a
+    rate, and the smallest width is five grid cells. Under the book's regularisation one sample
+    still changes by $30.64\%$ between the two smallest cutoffs of the separate three-cutoff run
+    ($\delta=0.0125$ and $0.00625$).
+  \item \emph{The time-cutoff series is not a limit either.} The series under the book's
+    regularisation (Section~\ref{S:checks}, item 4) is one seed and one grid, with the spatial
+    width fixed at $\varepsilon=0.0025$ (five grid cells in $\sigma_x$); it varies only $\delta$,
+    its successive differences are not monotone over the tested cutoffs, and it is neither a limit
+    nor a rate.
+  \item \emph{Two widths on one grid are not a refinement.} The width comparisons hold the grid
+    fixed; the grid checks are separate: the refinements of single realisations
+    (Section~\ref{S:checks}, item 5) use one seed, and the grid comparison of the Skorohod
+    second moment (Section~\ref{S:skorohod}) uses 200 seed groups.
+  \item \emph{One seed for the sample pictures.} Each sample heat map shows one realisation, the
+    first seed of its run, not selected.
+  \item \emph{A Monte Carlo diagnostic is not a tail bound.} A relative standard error below a
+    threshold is a statement about the observed sample; a tail that no draw has seen passes it.
+    The second moments here can be governed by rare large values.
+  \item \emph{The Gaussian regularisation is not the book's in time}, and the Skorohod
+    comparison concerns the regularised equation at width $0.05$.
+  \item \emph{The complex field is not a Skorohod sample}; only second moments (and the mean)
+    follow from \eqref{E:identity}. The Skorohod sample route of Section~\ref{S:skorohod} was
+    assessed on one draw only.
+  \item \emph{The two batches of the Skorohod comparison} differ by up to $2.16$ combined
+    standard errors in one direction, so the prespecified condition at two fails at eight of the
+    26 shown times and the estimated curves are not said to separate there.
+  \item \emph{Unaudited items}: anything in the repository not named as reviewed. This document
+    was reviewed at commit \texttt{bec20a4}, with the two wording corrections of that review
+    applied at \texttt{2e38bd3}. The parts added later (the two width series in
+    Section~\ref{S:checks}, item 4, with their limitations, the paragraph on the two time
+    covariances, the figures with their captions, Section~\ref{S:pictures}) and the later
+    narrowing of wording were read against the manifests in a separate review of the
+    repository's documentation, not by the reviewer of \texttt{bec20a4}. Not reviewed: the
+    scaling exponent of item 6 beyond what its table states.
+\end{itemize}
+
+\section{How to rerun}\label{S:rerun}
+
+From a clean clone, with Python 3.10, numpy 1.25, scipy 1.9, matplotlib 3.6 and ffmpeg, and
+up to 16 threads (\texttt{OMP\_NUM\_THREADS=16}), the commands of the \file{README.md} section
+``Rerunning from a clean clone'' regenerate the JSON files, Markdown summaries, figures and
+manifests it lists; \texttt{python3 -m pytest -q tests} runs the tests (about five minutes). The
+run outputs record the commit they ran at and whether \file{strwave/} and \file{scripts/} were
+clean when they started; the figure manifests and the Skorohod comparison also record sha256
+hashes of their arrays, but not every generated summary does. Raw arrays go to \file{out/},
+which is not versioned. No measurement of agreement across thread counts is recorded here, so
+reruns with a different thread count are not claimed to be bit-identical or to agree within a
+stated tolerance.
+
+\paragraph{Earlier work on the sampler.} The circulant embedding method and the
+independence of the real and imaginary parts of one transform go back to C.~R.~Dietrich and
+G.~N.~Newsam (1997) and A.~T.~A.~Wood and G.~Chan (1994); they are named here and not cited
+formally.
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}

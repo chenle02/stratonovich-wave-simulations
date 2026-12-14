@@ -1,0 +1,205 @@
+{
+ "equation": "u_tt = u_xx + u W_sigma, u(0,x)=1, u_t(0,x)=0, d=1",
+ "noise": {
+  "covariance_unsmoothed_target": "|s-t|^(-alpha_0) |x-y|^(-alpha), amplitude 1 (the covariance before regularisation)",
+  "alpha_0": 0.5,
+  "alpha": 0.5,
+  "regularisation": "the book's W_(eps, delta): in time the Laplace cutoff kappa_delta(u) = Gamma(a)^-1 int_0^(1/delta) e^(-lambda|u|) lambda^(a-1) d lambda (book, E:pairing-source-covariance); in space W convolved with p_eps, the Gaussian density of covariance eps (book convention), so spatial covariance p_(2 eps) * |.|^(-alpha)",
+  "widths_listed_are": "time cutoffs delta; eps = sigma_x^2 common to all",
+  "eps": 0.0025000000000000005,
+  "sigma_x": 0.05,
+  "coupling_across_widths": "targets the book's joint law (strwave.noise.coupled_family_1d): time by common-prefix increments, space by the heat semigroup; all widths listed are one coupled draw from the seed.  Accuracy: the embedding diagnostics per component below; with unequal spatial widths also the discretised heat convolution, which those diagnostics do not measure (here all widths share eps, so no convolution is applied)",
+  "sampler": "circulant embedding of each component covariance, pad 2, smooth continuation beyond the used lags",
+  "components": {
+   "0.05": {
+    "delta": 0.05,
+    "eps": 0.0025000000000000005,
+    "margin_points": 0,
+    "component_embedding": {
+     "time_M": 40000,
+     "space_M": 13600,
+     "time_min_over_max": 3.4353557045112704e-07,
+     "space_min_over_max": -3.8321545094867333e-13,
+     "time_clip_cov_error": 3.5201417759420746e-16,
+     "space_clip_cov_error": 2.8880286309196137e-11
+    }
+   },
+   "0.0125": {
+    "delta": 0.0125,
+    "eps": 0.0025000000000000005,
+    "margin_points": 0,
+    "component_embedding": {
+     "time_M": 40000,
+     "space_M": 13600,
+     "time_min_over_max": 0.0001166545714102397,
+     "space_min_over_max": -3.8321545094867333e-13,
+     "time_clip_cov_error": 3.5201417759420746e-16,
+     "space_clip_cov_error": 2.8880286309196137e-11
+    }
+   },
+   "0.00625": {
+    "delta": 0.00625,
+    "eps": 0.0025000000000000005,
+    "margin_points": 0,
+    "component_embedding": {
+     "time_M": 40000,
+     "space_M": 13600,
+     "time_min_over_max": 0.0008318531343439753,
+     "space_min_over_max": -3.8321545094867333e-13,
+     "time_clip_cov_error": 2.1245935042388681e-16,
+     "space_clip_cov_error": 2.8880286309196137e-11
+    }
+   }
+  }
+ },
+ "time_regularisation": "book",
+ "sigma_x_over_dx": 5.0,
+ "delta_over_dt": {
+  "0.00625": 12.5,
+  "0.05": 100.0,
+  "0.0125": 25.0
+ },
+ "sigmas": [
+  0.00625,
+  0.05,
+  0.0125
+ ],
+ "main_sigma": 0.00625,
+ "drawn_sigmas": [
+  0.00625,
+  0.05
+ ],
+ "width_differences_same_sample": [
+  {
+   "widths": [
+    0.00625,
+    0.05
+   ],
+   "l2_rel_diff_at_T": 0.6664877159098916,
+   "l2_rel_diff_spacetime": 0.7126159150150397,
+   "max_abs_diff_asinh_scale": 11.373955574101135,
+   "change_over_time": {
+    "narrower_width_ref": {
+     "at_T": 0.4450502951670493,
+     "max_over_t": 0.6099759886628491,
+     "last_t_below_0.1": 0.338,
+     "below_again_after_first_crossing": false
+    },
+    "wider_width_ref": {
+     "at_T": 0.6664877159098922,
+     "max_over_t": 1.0209922196598367,
+     "last_t_below_0.1": 0.3315,
+     "below_again_after_first_crossing": false
+    }
+   }
+  },
+  {
+   "widths": [
+    0.00625,
+    0.0125
+   ],
+   "l2_rel_diff_at_T": 0.4351095295412555,
+   "l2_rel_diff_spacetime": 0.4818909889164933,
+   "max_abs_diff_asinh_scale": 9.987718714139568,
+   "change_over_time": {
+    "narrower_width_ref": {
+     "at_T": 0.3063675348477065,
+     "max_over_t": 0.3663466134766851,
+     "last_t_below_0.1": 0.6965,
+     "below_again_after_first_crossing": false
+    },
+    "wider_width_ref": {
+     "at_T": 0.43510952954125476,
+     "max_over_t": 0.5574101127635503,
+     "last_t_below_0.1": 0.656,
+     "below_again_after_first_crossing": false
+    }
+   }
+  },
+  {
+   "widths": [
+    0.05,
+    0.0125
+   ],
+   "l2_rel_diff_at_T": 0.2807774376827659,
+   "l2_rel_diff_spacetime": 0.29867606534986774,
+   "max_abs_diff_asinh_scale": 4.817738282654076,
+   "change_over_time": {
+    "narrower_width_ref": {
+     "at_T": 0.28077743768276614,
+     "max_over_t": 0.45276506201357436,
+     "last_t_below_0.1": 0.389,
+     "below_again_after_first_crossing": false
+    },
+    "wider_width_ref": {
+     "at_T": 0.2960665952335042,
+     "max_over_t": 0.5063755497984765,
+     "last_t_below_0.1": 0.3895,
+     "below_again_after_first_crossing": false
+    }
+   }
+  }
+ ],
+ "seed": 0,
+ "seed_policy": "first seed of the run; no other seed was drawn for this figure",
+ "same_randomness_across_widths": "one coupled draw targeting the book's joint law",
+ "grid": {
+  "dx": 0.01,
+  "dt": 0.0005,
+  "scheme": "leapfrog, 2nd order",
+  "X_shown": 10.0,
+  "T": 5.0,
+  "box_halfwidth": 17.0,
+  "nx_box": 3401,
+  "nt": 10001,
+  "boundary": "periodic",
+  "box_check": {
+   "scope": "certifies the final-time profile u(T) on the shown region, not every time of the plot",
+   "shrink_each_side": 1.0,
+   "max_rel_change_u_T_shown": 0.0
+  }
+ },
+ "colour": "asinh(u - 1): linear near u = 1, logarithmic far from it; diverging map RdBu_r centred at the initial value u = 1, so blue is below 1, not below 0; colour bar ticks are values of u, with a tick at 0 where u changes sign",
+ "u_range_shown": [
+  -85.51485895052431,
+  3027.8655282526142
+ ],
+ "u_at_T": {
+  "min": -79.03393235196594,
+  "median": 2.661376930502008,
+  "max": 3027.8655282526142
+ },
+ "sha256_of_u_float64": {
+  "0.05": "5175a9f0e86a893eff40f4ea73cccc0e1e02b9800bff8ec579e00bb096fee962",
+  "0.0125": "aa9a2890ea81f63a934d7a7121d3cfe7dc49b7a26ef74ec1d607cdeac90561dd",
+  "0.00625": "5fa3d98d5eec1460c953eb5d2e247e01401c8bb997e8c1f8ea99e7ce513e2e95"
+ },
+ "files": [
+  "figures/u1d_book_cutoff.png",
+  "figures/u1d_book_cutoff_with_noise.png",
+  "figures/u1d_book_cutoff_two_widths.png"
+ ],
+ "caption": "One sample of the regularised equation (the book's regularisation, time cutoff delta = 0.00625, spatial width eps = 0.0025), alpha = alpha_0 = 1/2, started from u = 1 at rest; colour asinh(u - 1), linear near 1 and logarithmic far from it. It illustrates the model; it does not test the theorem.",
+ "commit": "8ee1cbb5620230f51bb6654b2f189cbd15e98c46",
+ "tree_dirty": false,
+ "commit_read": "at the start of the run",
+ "versions": {
+  "python": "3.10.6",
+  "numpy": "1.25.2",
+  "scipy": "1.9.3",
+  "matplotlib": "3.6.2"
+ },
+ "host_cores_used": 16,
+ "seconds": 170,
+ "movie": {
+  "file": "figures/u1d_book_cutoff_profile.mp4",
+  "seconds": 15.0,
+  "fps": 25,
+  "audio": false,
+  "frames": 375,
+  "width_label": 0.00625,
+  "sha256": "2bc3344e5c0f9b9f7e021d74a5808453236e2d7d3a94d9a9eff136987532beac",
+  "made_by": "scripts/m2_movie_1d.py",
+  "commit": "c378cfc9faa3f2394027b7a9554f2086f020dbe9"
+ }
+}

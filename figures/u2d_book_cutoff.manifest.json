@@ -1,0 +1,81 @@
+{
+ "equation": "u_tt = Laplacian u + u W_sigma in R^2, u(0,x)=1, u_t(0,x)=0",
+ "width_check_note": "the width check of results/M3_d2.md (section d) is at T = 1.5 on |x_i| <= 1.5, not on this picture's T = 3, |x_i| <= 4",
+ "noise": {
+  "covariance_unsmoothed_target": "|s-t|^(-alpha_0) |x-y|^(-alpha), amplitude 1 (before regularisation)",
+  "alpha_0": 0.5,
+  "alpha": 0.5,
+  "regularisation": "the book's: time Laplace cutoff kappa_delta, delta = sigma (E:pairing-source-covariance); space W * p_eps, p_eps the Gaussian of covariance eps I (book convention), eps = sigma^2",
+  "sampler": "symmetric square root of the time covariance x 2-D circulant embedding (pad 3, radial smooth continuation) in space; exact up to the reported errors",
+  "embedding_report": {
+   "time_min_over_max": 0.00015065090997021783,
+   "time_sqrt_cov_error": 4.243942985463919e-14,
+   "space_M": 6024,
+   "space_min_over_max": -2.2306364429954506e-12,
+   "space_clip_cov_error": 1.1766289058966812e-07
+  }
+ },
+ "sigma": 0.1,
+ "delta": 0.1,
+ "eps": 0.010000000000000002,
+ "sigma_over_dx": 5.0,
+ "delta_over_dt": 10.0,
+ "seed": 0,
+ "seed_policy": "first seed of the run; no other seed was drawn for this figure",
+ "grid": {
+  "dx": 0.02,
+  "dt": 0.01,
+  "scheme": "leapfrog, 5-point Laplacian, 2nd order",
+  "square_shown": [
+   -4.0,
+   4.0
+  ],
+  "T": 3.0,
+  "box_halfwidth": 10.040000000000001,
+  "n": 1005,
+  "nt": 301,
+  "boundary": "periodic; half-width >= X + 2T"
+ },
+ "snapshots": [
+  1.0,
+  2.0,
+  3.0
+ ],
+ "u_ranges": {
+  "1.0": [
+   -0.4570088163138843,
+   0.5280473593525429,
+   2.0714641497039397
+  ],
+  "2.0": [
+   -1.5899453614825567,
+   0.3813504651618014,
+   3.7666880308475874
+  ],
+  "3.0": [
+   -2.00497883512575,
+   0.905095991046003,
+   9.566209865115525
+  ]
+ },
+ "colour": "asinh(u - 1): linear near u = 1, logarithmic far from it; RdBu_r centred at u = 1, so blue is below 1, not below 0; colour bar ticks are values of u, with a tick at 0 where u changes sign",
+ "sha256_of_snapshots_float64": {
+  "1.0": "a8490a9b0f1a179ada8e7bb741ff431af4827be4cb790223b86f0ce3edebd161",
+  "2.0": "e26e6f48b00267c6f8467fc8c6a84b597c326bbe16b43c893459c03e6cfe571d",
+  "3.0": "df2a83e50c4040f04aa9eed2f3ff31506f9df040241bcceb6acbf2077e44e8ac"
+ },
+ "caption": "One sample of the regularised equation in the plane (the book's regularisation at width 0.1), alpha = alpha_0 = 1/2, started from u = 1 at rest; u at three times, colour asinh(u - 1), linear near 1 and logarithmic far from it. It illustrates the model; it does not test the theorem.",
+ "files": [
+  "figures/u2d_book_cutoff.png"
+ ],
+ "commit": "8ee1cbb5620230f51bb6654b2f189cbd15e98c46",
+ "tree_dirty": false,
+ "commit_read": "at the start of the run",
+ "versions": {
+  "python": "3.10.6",
+  "numpy": "1.25.2",
+  "scipy": "1.9.3",
+  "matplotlib": "3.6.2"
+ },
+ "seconds": 326
+}

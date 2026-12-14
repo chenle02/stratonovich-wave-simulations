@@ -1,0 +1,213 @@
+{
+ "equation": "u_tt = u_xx + u W_sigma, u(0,x)=1, u_t(0,x)=0, d=1",
+ "noise": {
+  "covariance_unsmoothed_target": "|s-t|^(-alpha_0) |x-y|^(-alpha), amplitude 1 (the covariance before regularisation)",
+  "alpha_0": 0.5,
+  "alpha": 0.5,
+  "regularisation": "Gaussian mollifiers in t and in x, standard deviation sigma (variance sigma^2) in both; the covariance is |.|^(-alpha_0) and |.|^(-alpha) each convolved with the Gaussian of variance 2 sigma^2.  Gaussian in time and space; the book's regularisation in time is different (Laplace cutoff kappa_delta, see --time-reg book).",
+  "coupling_across_widths": "one Fourier white noise weighted by the square roots of the embedding spectra at each width",
+  "two_width_cross_covariance_error": {
+   "target": "in each coordinate the kernel smoothed by the Gaussian of variance sigma_1^2 + sigma_2^2 (mollifier variances summed)",
+   "measure": "largest deviation on the used lags over the target's zero-lag value, computed exactly from the embedding eigenvalues",
+   "pairs": {
+    "0.05 with 0.4": {
+     "time_rel_error": 0.0001791210516591159,
+     "space_rel_error": 2.8394463013290444e-06,
+     "product_rel_error": 0.00017959215284131977
+    },
+    "0.05 with 0.025": {
+     "time_rel_error": 9.134622450790031e-08,
+     "space_rel_error": 2.4600881378192692e-08,
+     "product_rel_error": 9.201782016484037e-08
+    },
+    "0.4 with 0.025": {
+     "time_rel_error": 0.0002266351284959807,
+     "space_rel_error": 5.542710585547368e-06,
+     "product_rel_error": 0.00022755184826964421
+    }
+   }
+  },
+  "sampler": "circulant embedding, pad 2, smooth continuation beyond the used lags; accuracy as in embedding_report (clipping error relative to the variance)",
+  "embedding_report": {
+   "0.05": {
+    "time_M": 8000,
+    "space_M": 32024,
+    "time_min_over_max": -7.635572028314945e-12,
+    "space_min_over_max": -3.673350436103869e-13,
+    "time_clip_cov_error": 9.844188438308124e-11,
+    "space_clip_cov_error": 4.853474824750802e-11
+   },
+   "0.4": {
+    "time_M": 8000,
+    "space_M": 32024,
+    "time_min_over_max": -5.2246378973782545e-08,
+    "space_min_over_max": -7.59603955393367e-12,
+    "time_clip_cov_error": 1.3138011491398467e-07,
+    "space_clip_cov_error": 1.2967943164793755e-10
+   },
+   "0.025": {
+    "time_M": 8000,
+    "space_M": 32024,
+    "time_min_over_max": -1.1200473884702588e-12,
+    "space_min_over_max": -2.4459975129800314e-13,
+    "time_clip_cov_error": 4.9144757657780974e-11,
+    "space_clip_cov_error": 2.8881472643577266e-11
+   }
+  }
+ },
+ "time_regularisation": "gaussian",
+ "sigma_x_over_dx": {
+  "0.05": 10.0,
+  "0.4": 80.0,
+  "0.025": 5.0
+ },
+ "sigma_over_dt": {
+  "0.05": 20.0,
+  "0.4": 160.0,
+  "0.025": 10.0
+ },
+ "sigmas": [
+  0.05,
+  0.4,
+  0.025
+ ],
+ "main_sigma": 0.05,
+ "drawn_sigmas": [
+  0.05,
+  0.4
+ ],
+ "width_differences_same_sample": [
+  {
+   "widths": [
+    0.05,
+    0.4
+   ],
+   "l2_rel_diff_at_T": 0.37732570609208715,
+   "l2_rel_diff_spacetime": 0.2829887745292282,
+   "max_abs_diff_asinh_scale": 6.757902764900512,
+   "change_over_time": {
+    "narrower_width_ref": {
+     "at_T": 0.28998368331556257,
+     "max_over_t": 0.3014894858736246,
+     "last_t_below_0.1": 0.2175,
+     "below_again_after_first_crossing": false
+    },
+    "wider_width_ref": {
+     "at_T": 0.37732570609208715,
+     "max_over_t": 0.37732570609208715,
+     "last_t_below_0.1": 0.22,
+     "below_again_after_first_crossing": false
+    }
+   }
+  },
+  {
+   "widths": [
+    0.05,
+    0.025
+   ],
+   "l2_rel_diff_at_T": 0.019093245982427422,
+   "l2_rel_diff_spacetime": 0.02360064754327622,
+   "max_abs_diff_asinh_scale": 1.4244832319818357,
+   "change_over_time": {
+    "narrower_width_ref": {
+     "at_T": 0.019093245982427422,
+     "max_over_t": 0.03853593869696916,
+     "last_t_below_0.1": null,
+     "below_again_after_first_crossing": null
+    },
+    "wider_width_ref": {
+     "at_T": 0.018925620987083742,
+     "max_over_t": 0.03782641010415753,
+     "last_t_below_0.1": null,
+     "below_again_after_first_crossing": null
+    }
+   }
+  },
+  {
+   "widths": [
+    0.4,
+    0.025
+   ],
+   "l2_rel_diff_at_T": 0.28990759084754414,
+   "l2_rel_diff_spacetime": 0.24816701580508876,
+   "max_abs_diff_asinh_scale": 6.947368196262259,
+   "change_over_time": {
+    "narrower_width_ref": {
+     "at_T": 0.28990759084754425,
+     "max_over_t": 0.3191378540916976,
+     "last_t_below_0.1": 0.20500000000000002,
+     "below_again_after_first_crossing": false
+    },
+    "wider_width_ref": {
+     "at_T": 0.3739149152292493,
+     "max_over_t": 0.3739149152292493,
+     "last_t_below_0.1": 0.20750000000000002,
+     "below_again_after_first_crossing": false
+    }
+   }
+  }
+ ],
+ "seed": 0,
+ "seed_policy": "first seed of the run; no other seed was drawn for this figure",
+ "same_randomness_across_widths": "one Fourier white noise weighted by the square roots of the spectra at each width",
+ "grid": {
+  "dx": 0.005,
+  "dt": 0.0025,
+  "scheme": "leapfrog, 2nd order",
+  "X_shown": 10.0,
+  "T": 5.0,
+  "box_halfwidth": 20.015,
+  "nx_box": 8007,
+  "nt": 2001,
+  "boundary": "periodic",
+  "box_check": "rigorous: dt = dx/2, half-width >= X + 2T + 2dx"
+ },
+ "colour": "asinh(u - 1): linear near u = 1, logarithmic far from it; diverging map RdBu_r centred at the initial value u = 1, so blue is below 1, not below 0; colour bar ticks are values of u, with a tick at 0 where u changes sign",
+ "u_range_shown": [
+  -25.41393623336335,
+  1896.9481283898454
+ ],
+ "u_at_T": {
+  "min": -6.379148313492886,
+  "median": 6.576053819577875,
+  "max": 1896.9481283898454
+ },
+ "sha256_of_u_float64": {
+  "0.05": "1a24e7177825c92a3eb7244ae65ee4c91aae5117e3d2d9be8ef8df5d61c65475",
+  "0.4": "a747ff64cc5b6ffeeaa81a67e947dc93227a13c2ad6d9d9a066ec4f63db77b45",
+  "0.025": "21c44b5a0cbf4d63bdebc3e02a04d4ba4a84cc447a479c2869da4443a34a6a15"
+ },
+ "files": [
+  "figures/u1d_gaussian.png",
+  "figures/u1d_gaussian_with_noise.png",
+  "figures/u1d_gaussian_two_widths.png"
+ ],
+ "caption": "One sample of the smoothed equation: noise smoothed by Gaussians of standard deviation 0.05 in t and in x (not the book's regularisation in time), alpha = alpha_0 = 1/2, started from u = 1 at rest; colour asinh(u - 1), linear near 1 and logarithmic far from it. It illustrates the model; it does not test the theorem.",
+ "commit": "37310f8956249e8a5eeb6c4a56bac25e29354bcc",
+ "tree_dirty": false,
+ "commit_read": "at the start of the run",
+ "versions": {
+  "python": "3.10.6",
+  "numpy": "1.25.2",
+  "scipy": "1.9.3",
+  "matplotlib": "3.6.2"
+ },
+ "host_cores_used": 16,
+ "seconds": 38,
+ "movie": {
+  "file": "figures/u1d_gaussian_profile.mp4",
+  "seconds": 15.0,
+  "fps": 25,
+  "audio": false,
+  "frames": 375,
+  "width_label": 0.05,
+  "sha256": "cdd0866c5dd3fa0d88b870718c00ad02fe08ecd87a3effad77abb7af2d8077c6",
+  "still": {
+   "file": "figures/u1d_gaussian_profile_still.png",
+   "frame": "the last (t = T)",
+   "sha256": "9054b7efcaffcf380d7280d5264c5997ae6169fce4d6acf9fea09eb761ad9d1c"
+  },
+  "made_by": "scripts/m2_movie_1d.py",
+  "commit": "22a65bbe92f272ae336e694049626090607e6adf"
+ }
+}

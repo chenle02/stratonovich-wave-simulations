@@ -1,0 +1,154 @@
+{
+ "equation": "u_tt = Laplacian u + u W in R^2, u(0,x)=1, u_t(0,x)=0",
+ "time_regularisation": "gaussian",
+ "noise": {
+  "covariance_unsmoothed_target": "|s-t|^(-alpha_0) |x-y|^(-alpha), amplitude 1 (before regularisation)",
+  "alpha_0": 0.5,
+  "alpha": 0.5,
+  "regularisation": "Gaussian mollifiers of standard deviation sigma in t and in both space variables (not the book's regularisation in time)",
+  "coupling": "one realisation: the same white Fourier coefficients weighted by the square roots of the spectra at each width, in t and in space (strwave.noise.gaussian_pair_2d)",
+  "two_width_cross_covariance_error": {
+   "target": "in each coordinate the kernel smoothed by the Gaussian of variance sigma_1^2 + sigma_2^2",
+   "measure": "largest deviation on the used lags over the target's zero-lag value, computed exactly from the embedding eigenvalues",
+   "0.1 with 0.05": {
+    "time_rel_error": 2.0642499377378007e-06,
+    "space_rel_error": 3.7044824630982565e-06,
+    "product_rel_error": 4.139356794311833e-06
+   }
+  },
+  "embedding": {
+   "time_M": 1200,
+   "space_M": 6024,
+   "widths": {
+    "0.1": {
+     "time_min_over_max": -1.1509782281061601e-09,
+     "space_min_over_max": -2.2306364429954506e-12,
+     "time_clip_cov_error": 3.82658579702685e-09,
+     "space_clip_cov_error": 1.1766289058966812e-07
+    },
+    "0.05": {
+     "time_min_over_max": -5.619336295554282e-11,
+     "space_min_over_max": -1.8049774675450159e-13,
+     "time_clip_cov_error": 2.931916208774769e-10,
+     "space_clip_cov_error": 2.124136654851518e-08
+    }
+   },
+   "cross_covariance": {
+    "0.1 with 0.05": {
+     "time_rel_error": 2.0642499377378007e-06,
+     "space_rel_error": 3.7044824630982565e-06,
+     "product_rel_error": 4.139356794311833e-06
+    }
+   }
+  }
+ },
+ "sigmas": [
+  0.1,
+  0.05
+ ],
+ "shown_width": 0.1,
+ "reference_width": 0.05,
+ "sigma_over_dx": {
+  "0.1": 5.0,
+  "0.05": 2.5
+ },
+ "sigma_over_dt": {
+  "0.1": 10.0,
+  "0.05": 5.0
+ },
+ "seed": 0,
+ "seed_policy": "first seed; no other seed, width or time was tried",
+ "grid": {
+  "dx": 0.02,
+  "dt": 0.01,
+  "scheme": "leapfrog, 5-point Laplacian",
+  "same_for_both_widths": true,
+  "square_shown": [
+   -4.0,
+   4.0
+  ],
+  "T": 3.0,
+  "box_halfwidth": 10.040000000000001,
+  "n": 1005,
+  "nt": 301,
+  "boundary": "periodic; half-width >= X + 2T + 2dx with dt = dx/2, so the shown square is outside the numerical domain of dependence of the boundary"
+ },
+ "gate": {
+  "rule": "relative L2 change of u over the shown square between widths 0.1 and 0.05 (reference: the narrower) below 0.1, taken in time order; show the snapshots up to the last that passes; none if t = 1 fails",
+  "fixed_before_the_run": true,
+  "rows": [
+   {
+    "t": 1.0,
+    "l2_rel_change": 0.06696502398717771,
+    "passes": true
+   },
+   {
+    "t": 2.0,
+    "l2_rel_change": 0.04931927558075175,
+    "passes": true
+   },
+   {
+    "t": 3.0,
+    "l2_rel_change": 0.055414096752612906,
+    "passes": true
+   }
+  ],
+  "snapshots_shown": [
+   1.0,
+   2.0,
+   3.0
+  ]
+ },
+ "u_ranges_shown_width": {
+  "1.0": [
+   -0.5528583059956617,
+   0.7262209492793362,
+   3.165901705911443
+  ],
+  "2.0": [
+   -0.9047117448841032,
+   1.190964045504135,
+   9.77818266062927
+  ],
+  "3.0": [
+   -1.4420122311812082,
+   3.5904374311707854,
+   21.501970166344645
+  ]
+ },
+ "colour": "asinh(u - 1): linear near u = 1, logarithmic far from it; RdBu_r centred at u = 1, so blue is below 1, not below 0; tick at 0 where u changes sign",
+ "sha256_of_snapshots_float64": {
+  "0.1": {
+   "1.0": "a747dfa430b918420b59c0c14f5cd5661735ccaf935f0a90f9e96d4cb045f86b",
+   "2.0": "ce3affc540a62cc4587a7d8707ffc5fb74e11680b79946ce56d03e1d99a79186",
+   "3.0": "43b616347d7d3cd41938dd9cc1649e3e673cc68d937abce5c1670d38db1b3a9b"
+  },
+  "0.05": {
+   "1.0": "5547f3cb5019d8905d8886d0e36d2f3ef0ce638679392db7e7bc756e499f71b4",
+   "2.0": "8700ffab0dbd1314fba97e36e701f0b4921925feb603eb80d39bd9559c1b342c",
+   "3.0": "2e98a708952bee422b3f392dfaec0bd96dacf2dab54d64c3fde0353a2bae38c0"
+  }
+ },
+ "caption": "One sample of the smoothed equation in the plane: noise smoothed by Gaussians of standard deviation 0.1 in t and in both space variables (not the book's regularisation in time), alpha = alpha_0 = 1/2, started from u = 1 at rest; colour asinh(u - 1), linear near 1 and logarithmic far from it. For this seed, at the times shown, halving the width changes u over the square by 6.7% (t = 1), 4.9% (t = 2), 5.5% (t = 3) (relative L2). It illustrates the model; it does not test the theorem.",
+ "files": [
+  "figures/u2d_gaussian.png"
+ ],
+ "commit": "eca5b3a183b26d1076d1f4db404853f337168a9f",
+ "tree_dirty": false,
+ "commit_read": "at the start of the run",
+ "versions": {
+  "python": "3.10.6",
+  "numpy": "1.25.2",
+  "scipy": "1.9.3",
+  "matplotlib": "3.6.2"
+ },
+ "seconds": 1412,
+ "redrawn": {
+  "what": "colour-bar label u_eps(t,x), eps = shown width; data unchanged",
+  "from": "out/u2d_gaussian.npz, every snapshot hash-checked against sha256_of_snapshots_float64",
+  "label": "$u_\\varepsilon(t,x)$, $\\varepsilon = 0.1$",
+  "png_sha256": "812205b06101bc0fac5c777d5b2859adae37567ca9fdf85979cff896ca480f47",
+  "commit": "37310f8956249e8a5eeb6c4a56bac25e29354bcc",
+  "tree_dirty": false
+ }
+}

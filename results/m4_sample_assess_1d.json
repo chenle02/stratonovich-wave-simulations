@@ -1,0 +1,155 @@
+{
+ "what": "assessment of the inner Monte Carlo for one Skorohod sample; not a result",
+ "model": "as results/m4_skorohod_1d_plan.json (Gaussian smoothing 0.05, alpha = alpha_0 = 1/2)",
+ "grid": {
+  "dx": 0.01,
+  "dt": 0.005,
+  "X": 10.0,
+  "T": 2.0
+ },
+ "embedding": {
+  "time_M": 1600,
+  "space_M": 11216,
+  "time_min_over_max": -3.2725632609574437e-10,
+  "space_min_over_max": -4.2735003215132557e-13,
+  "time_clip_cov_error": 1.3055216350881243e-09,
+  "space_clip_cov_error": 2.8885503992012194e-11
+ },
+ "seeds": {
+  "W": "real part of 6_000_000",
+  "copies": "6_000_001..6000512, both parts"
+ },
+ "inner_draws": {
+  "64": [
+   {
+    "t": 0.5,
+    "L2_inner_se_over_L2_diff": 1.4150866525352517,
+    "median_pointwise_inner_se_over_abs_diff": 1.4603539865689663,
+    "rms_diff": 0.03872018423358921,
+    "mean_diff": 0.03804770380104451,
+    "rms_inner_se": 0.05479241589265798,
+    "rms_imag_part_of_inner_mean": 0.054111625368774854,
+    "E_X2_at_width": 0.038452831741790205
+   },
+   {
+    "t": 1.0,
+    "L2_inner_se_over_L2_diff": 0.5128036645479839,
+    "median_pointwise_inner_se_over_abs_diff": 0.4871172834616721,
+    "rms_diff": 0.32999048118852614,
+    "mean_diff": 0.3181207462907759,
+    "rms_inner_se": 0.16922032801942874,
+    "rms_imag_part_of_inner_mean": 0.16948342495127044,
+    "E_X2_at_width": 0.3250150507503664
+   },
+   {
+    "t": 1.5,
+    "L2_inner_se_over_L2_diff": 0.3054956791632457,
+    "median_pointwise_inner_se_over_abs_diff": 0.2748957480553598,
+    "rms_diff": 0.9783879873967141,
+    "mean_diff": 0.8795564940574052,
+    "rms_inner_se": 0.29889330269492026,
+    "rms_imag_part_of_inner_mean": 0.35169761940287014,
+    "E_X2_at_width": 1.1109194832111273
+   },
+   {
+    "t": 2.0,
+    "L2_inner_se_over_L2_diff": 0.2252661111647975,
+    "median_pointwise_inner_se_over_abs_diff": 0.24856300216590804,
+    "rms_diff": 2.5166862360132667,
+    "mean_diff": 1.8103028940347419,
+    "rms_inner_se": 0.5669241214086802,
+    "rms_imag_part_of_inner_mean": 0.644918603618449,
+    "E_X2_at_width": 2.6463982499656415
+   }
+  ],
+  "256": [
+   {
+    "t": 0.5,
+    "L2_inner_se_over_L2_diff": 0.7235828895271115,
+    "median_pointwise_inner_se_over_abs_diff": 0.7207488012058242,
+    "rms_diff": 0.03804341205387184,
+    "mean_diff": 0.037810166288001504,
+    "rms_inner_se": 0.027527562021411135,
+    "rms_imag_part_of_inner_mean": 0.0231698849664216,
+    "E_X2_at_width": 0.038452831741790205
+   },
+   {
+    "t": 1.0,
+    "L2_inner_se_over_L2_diff": 0.26344049179296497,
+    "median_pointwise_inner_se_over_abs_diff": 0.25131368675873106,
+    "rms_diff": 0.3267761277727018,
+    "mean_diff": 0.31437819179805426,
+    "rms_inner_se": 0.08608606380664134,
+    "rms_imag_part_of_inner_mean": 0.06696432724718776,
+    "E_X2_at_width": 0.3250150507503664
+   },
+   {
+    "t": 1.5,
+    "L2_inner_se_over_L2_diff": 0.15447204454526994,
+    "median_pointwise_inner_se_over_abs_diff": 0.14096335822327719,
+    "rms_diff": 1.0126072679216471,
+    "mean_diff": 0.8980486409065719,
+    "rms_inner_se": 0.15641951499725676,
+    "rms_imag_part_of_inner_mean": 0.1668803325474214,
+    "E_X2_at_width": 1.1109194832111273
+   },
+   {
+    "t": 2.0,
+    "L2_inner_se_over_L2_diff": 0.11707086875752243,
+    "median_pointwise_inner_se_over_abs_diff": 0.1254465211637976,
+    "rms_diff": 2.5218676787806835,
+    "mean_diff": 1.8337699062531,
+    "rms_inner_se": 0.2952372400463711,
+    "rms_imag_part_of_inner_mean": 0.3064256021470231,
+    "E_X2_at_width": 2.6463982499656415
+   }
+  ],
+  "1024": [
+   {
+    "t": 0.5,
+    "L2_inner_se_over_L2_diff": 0.3644040952612364,
+    "median_pointwise_inner_se_over_abs_diff": 0.3630357958599883,
+    "rms_diff": 0.03761130938492833,
+    "mean_diff": 0.03745767346474591,
+    "rms_inner_se": 0.013705715168005256,
+    "rms_imag_part_of_inner_mean": 0.013162268925363966,
+    "E_X2_at_width": 0.038452831741790205
+   },
+   {
+    "t": 1.0,
+    "L2_inner_se_over_L2_diff": 0.13325806029839124,
+    "median_pointwise_inner_se_over_abs_diff": 0.1253174714761757,
+    "rms_diff": 0.3238416174467637,
+    "mean_diff": 0.31147113462265585,
+    "rms_inner_se": 0.04315450578484938,
+    "rms_imag_part_of_inner_mean": 0.03234804236984029,
+    "E_X2_at_width": 0.3250150507503664
+   },
+   {
+    "t": 1.5,
+    "L2_inner_se_over_L2_diff": 0.07875992622434376,
+    "median_pointwise_inner_se_over_abs_diff": 0.07224873794316485,
+    "rms_diff": 0.995947863298893,
+    "mean_diff": 0.8809386795516074,
+    "rms_inner_se": 0.07844078023671361,
+    "rms_imag_part_of_inner_mean": 0.05083769755728368,
+    "E_X2_at_width": 1.1109194832111273
+   },
+   {
+    "t": 2.0,
+    "L2_inner_se_over_L2_diff": 0.05944948360512061,
+    "median_pointwise_inner_se_over_abs_diff": 0.0659418539036541,
+    "rms_diff": 2.4756902803100362,
+    "mean_diff": 1.8002383324408275,
+    "rms_inner_se": 0.14717850873064792,
+    "rms_imag_part_of_inner_mean": 0.09236950791275342,
+    "E_X2_at_width": 2.6463982499656415
+   }
+  ]
+ },
+ "reading": "u_Sk(W) estimated by the mean of u(W + i W') over M copies; its pointwise standard error from the spread over copies (the imaginary part of the mean is a further check: it is zero in expectation); the difference shown is u_Str(W) - u_Sk(W) on the window. Second order predicts a mean difference E X_2(t).",
+ "commit": "52ade9a93d5c143221f46e0dfca5cc079c94af43",
+ "tree_dirty": false,
+ "commit_read": "at the start of the run",
+ "seconds": 429.1
+}

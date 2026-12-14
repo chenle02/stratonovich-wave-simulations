@@ -1,0 +1,306 @@
+{
+ "what": "one sample of u_tt = u_xx + u W_(eps,delta), u(0)=1, u_t(0)=0, d = 1, with the book's regularised noise at five time cutoffs delta of one coupled draw and one spatial width eps",
+ "symbol": "u^{eps,delta}, the book's regularised solution",
+ "alpha_0": 0.5,
+ "alpha": 0.5,
+ "seed": 0,
+ "deltas": [
+  0.1,
+  0.05,
+  0.025,
+  0.0125,
+  0.00625
+ ],
+ "eps": 0.0025000000000000005,
+ "sigma_x": 0.05,
+ "only_the_time_cutoff_varies": "the spatial width eps = sigma_x^2 = 0.0025 (sigma_x = 0.05, five cells) is held fixed to isolate the time cutoff",
+ "realisation": {
+  "statement": "coupled_family_1d draws one SeedSequence child per component (the field at the largest cutoff and one band increment per further cutoff), so this list of five cutoffs is NOT the realisation of figures/u1d_book_cutoff (three cutoffs); it is also not the sample of the Gaussian series (another construction): the two series are two samples",
+  "fields_of_u1d_book_cutoff_reproduced": {
+   "0.05": false,
+   "0.0125": false,
+   "0.00625": false
+  },
+  "pair_0.0125_vs_0.00625": {
+   "this_series_percent_narrower_ref": 46.3,
+   "this_series_percent_wider_ref": 32.31,
+   "u1d_book_cutoff_percent_narrower_ref": 30.64,
+   "u1d_book_cutoff_percent_wider_ref": 43.51
+  }
+ },
+ "successive_percent_at_t5": {
+  "0.1 vs 0.05": 26.83,
+  "0.05 vs 0.025": 40.55,
+  "0.025 vs 0.0125": 6.03,
+  "0.0125 vs 0.00625": 46.3
+ },
+ "successive_percent_spacetime": {
+  "0.1 vs 0.05": 28.16,
+  "0.05 vs 0.025": 43.49,
+  "0.025 vs 0.0125": 13.07,
+  "0.0125 vs 0.00625": 36.36
+ },
+ "successive_percent_max_over_t": {
+  "0.1 vs 0.05": 40.7,
+  "0.05 vs 0.025": 47.57,
+  "0.025 vs 0.0125": 18.7,
+  "0.0125 vs 0.00625": 46.3
+ },
+ "successive_percent_at_t5_wider_ref": {
+  "0.1 vs 0.05": 27.6,
+  "0.05 vs 0.025": 66.37,
+  "0.025 vs 0.0125": 5.79,
+  "0.0125 vs 0.00625": 32.31
+ },
+ "against_0.00625_percent_at_t5": {
+  "0.1 vs 0.00625": 35.19,
+  "0.05 vs 0.00625": 15.48,
+  "0.025 vs 0.00625": 52.28,
+  "0.0125 vs 0.00625": 46.3
+ },
+ "differences": {
+  "convention": "relative L2 difference over |x| <= 10, the NARROWER cutoff as reference unless the key says wider_ref: at t = 5, over the whole space-time window, and the largest over the saved times",
+  "consecutive": [
+   {
+    "widths": [
+     0.1,
+     0.05
+    ],
+    "l2_rel_diff_at_T": 0.26829220497602907,
+    "l2_rel_diff_spacetime": 0.28164059228151844,
+    "max_over_t_of_l2_rel_diff": 0.4070199042008644,
+    "t_of_max": 3.7505,
+    "l2_rel_diff_at_T_wider_ref": 0.2760047264567515
+   },
+   {
+    "widths": [
+     0.05,
+     0.025
+    ],
+    "l2_rel_diff_at_T": 0.405450276960458,
+    "l2_rel_diff_spacetime": 0.4349080363336761,
+    "max_over_t_of_l2_rel_diff": 0.4757453039133073,
+    "t_of_max": 4.0985000000000005,
+    "l2_rel_diff_at_T_wider_ref": 0.663707870048506
+   },
+   {
+    "widths": [
+     0.025,
+     0.0125
+    ],
+    "l2_rel_diff_at_T": 0.060251410504275224,
+    "l2_rel_diff_spacetime": 0.13071057901757796,
+    "max_over_t_of_l2_rel_diff": 0.18703961036261443,
+    "t_of_max": 4.2940000000000005,
+    "l2_rel_diff_at_T_wider_ref": 0.05790868957046845
+   },
+   {
+    "widths": [
+     0.0125,
+     0.00625
+    ],
+    "l2_rel_diff_at_T": 0.4630075394492687,
+    "l2_rel_diff_spacetime": 0.36358332760936085,
+    "max_over_t_of_l2_rel_diff": 0.4630075394492687,
+    "t_of_max": 5.0,
+    "l2_rel_diff_at_T_wider_ref": 0.3230556555278109
+   }
+  ],
+  "against_0.00625": [
+   {
+    "widths": [
+     0.1,
+     0.00625
+    ],
+    "l2_rel_diff_at_T": 0.3518804821403904,
+    "l2_rel_diff_spacetime": 0.40086812220528384,
+    "max_over_t_of_l2_rel_diff": 0.6740253465533765,
+    "t_of_max": 3.471
+   },
+   {
+    "widths": [
+     0.05,
+     0.00625
+    ],
+    "l2_rel_diff_at_T": 0.15483717450047246,
+    "l2_rel_diff_spacetime": 0.24050574407455289,
+    "max_over_t_of_l2_rel_diff": 0.4923940083818432,
+    "t_of_max": 3.474
+   },
+   {
+    "widths": [
+     0.025,
+     0.00625
+    ],
+    "l2_rel_diff_at_T": 0.5228059757238523,
+    "l2_rel_diff_spacetime": 0.5129098538753791,
+    "max_over_t_of_l2_rel_diff": 0.5972661230877725,
+    "t_of_max": 4.8020000000000005
+   },
+   {
+    "widths": [
+     0.0125,
+     0.00625
+    ],
+    "l2_rel_diff_at_T": 0.4630075394492687,
+    "l2_rel_diff_spacetime": 0.36358332760936085,
+    "max_over_t_of_l2_rel_diff": 0.4630075394492687,
+    "t_of_max": 5.0
+   }
+  ],
+  "scope": "one seed, one grid, the spatial width fixed; successive differences of one sample, not a limit and not a rate"
+ },
+ "noise": {
+  "covariance_unsmoothed_target": "|s-t|^(-alpha_0) |x-y|^(-alpha), amplitude 1 (the covariance before regularisation)",
+  "alpha_0": 0.5,
+  "alpha": 0.5,
+  "regularisation": "the book's W_(eps, delta): in time the Laplace cutoff kappa_delta(u) = Gamma(a)^-1 int_0^(1/delta) e^(-lambda|u|) lambda^(a-1) d lambda (book, E:pairing-source-covariance); in space W convolved with p_eps, the Gaussian density of covariance eps (book convention), so spatial covariance p_(2 eps) * |.|^(-alpha)",
+  "widths_listed_are": "time cutoffs delta; eps = sigma_x^2 common to all",
+  "eps": 0.0025000000000000005,
+  "sigma_x": 0.05,
+  "coupling_across_widths": "targets the book's joint law (strwave.noise.coupled_family_1d): time by common-prefix increments, space by the heat semigroup; all widths listed are one coupled draw from the seed.  Accuracy: the embedding diagnostics per component below; with unequal spatial widths also the discretised heat convolution, which those diagnostics do not measure (here all widths share eps, so no convolution is applied)",
+  "sampler": "circulant embedding of each component covariance, pad 2, smooth continuation beyond the used lags",
+  "components": {
+   "0.1": {
+    "delta": 0.1,
+    "eps": 0.0025000000000000005,
+    "margin_points": 0,
+    "component_embedding": {
+     "time_M": 40000,
+     "space_M": 13600,
+     "time_min_over_max": 1.2356852092542528e-07,
+     "space_min_over_max": -3.8321545094867333e-13,
+     "time_clip_cov_error": 3.733674180760046e-16,
+     "space_clip_cov_error": 2.8880286309196137e-11
+    }
+   },
+   "0.05": {
+    "delta": 0.05,
+    "eps": 0.0025000000000000005,
+    "margin_points": 0,
+    "component_embedding": {
+     "time_M": 40000,
+     "space_M": 13600,
+     "time_min_over_max": 1.3005379550647625e-05,
+     "space_min_over_max": -3.8321545094867333e-13,
+     "time_clip_cov_error": 1.5023144741121924e-16,
+     "space_clip_cov_error": 2.8880286309196137e-11
+    }
+   },
+   "0.025": {
+    "delta": 0.025,
+    "eps": 0.0025000000000000005,
+    "margin_points": 0,
+    "component_embedding": {
+     "time_M": 40000,
+     "space_M": 13600,
+     "time_min_over_max": 5.202005568362015e-05,
+     "space_min_over_max": -3.8321545094867333e-13,
+     "time_clip_cov_error": 2.1245935042388681e-16,
+     "space_clip_cov_error": 2.8880286309196137e-11
+    }
+   },
+   "0.0125": {
+    "delta": 0.0125,
+    "eps": 0.0025000000000000005,
+    "margin_points": 0,
+    "component_embedding": {
+     "time_M": 40000,
+     "space_M": 13600,
+     "time_min_over_max": 0.00020805682539803608,
+     "space_min_over_max": -3.8321545094867333e-13,
+     "time_clip_cov_error": 1.5023144741121924e-16,
+     "space_clip_cov_error": 2.8880286309196137e-11
+    }
+   },
+   "0.00625": {
+    "delta": 0.00625,
+    "eps": 0.0025000000000000005,
+    "margin_points": 0,
+    "component_embedding": {
+     "time_M": 40000,
+     "space_M": 13600,
+     "time_min_over_max": 0.0008318531343439753,
+     "space_min_over_max": -3.8321545094867333e-13,
+     "time_clip_cov_error": 2.1245935042388681e-16,
+     "space_clip_cov_error": 2.8880286309196137e-11
+    }
+   }
+  }
+ },
+ "delta_over_dt": {
+  "0.1": 200.0,
+  "0.05": 100.0,
+  "0.025": 50.0,
+  "0.0125": 25.0,
+  "0.00625": 12.5
+ },
+ "sigma_x_over_dx": 5.0,
+ "grid": {
+  "dx": 0.01,
+  "dt": 0.0005,
+  "X_shown": 10.0,
+  "T": 5.0,
+  "box_halfwidth": 17.0,
+  "nx_box": 3401,
+  "nt": 10001,
+  "boundary": "periodic",
+  "box_check": {
+   "scope": "certifies the final-time profile u(T) on the shown region, not every time of the plot",
+   "shrink_each_side": 1.0,
+   "max_rel_change_u_T_shown": 0.0,
+   "at_delta": 0.00625
+  },
+  "scheme": "leapfrog, 2nd order"
+ },
+ "colour": {
+  "map": "frame 6's: asinh(u - 1), RdBu_r centred at u = 1",
+  "limits": "the Gaussian series' limits (at most 1% of the pixels outside at every cutoff)",
+  "limits_asinh": [
+   -3.9673970688521227,
+   8.240621574104877
+  ],
+  "fraction_outside_gaussian_series_limits": {
+   "0.1": 0.0,
+   "0.05": 0.0,
+   "0.025": 0.0038258043261141152,
+   "0.0125": 0.0019532779355747585,
+   "0.00625": 3.83769718980126e-05
+  },
+  "fraction_of_pixels_outside_the_scale": {
+   "0.1": 0.0,
+   "0.05": 0.0,
+   "0.025": 0.0038258043261141152,
+   "0.0125": 0.0019532779355747585,
+   "0.00625": 3.83769718980126e-05
+  }
+ },
+ "sha256_of_u_float64": {
+  "0.1": "9339c661a3e22631e6df5efc07242c1ab0c61775a3ee767576f2ee6380d3f17a",
+  "0.05": "c39498dc3d3b8459f239ba032d525d373a81970d919132460ccdde9620ed2a6d",
+  "0.025": "02909f32f6f2085af10dbc0f3dab9ba6d4df136978a18f2ccf30be5b08521b7b",
+  "0.0125": "c234f40eb041f6d18bbe9eabba677c37946b66ba967c62b8cfa740f9f24b9983",
+  "0.00625": "8951f4c5db9b27329289d81ed616641506f3c2e2ef0e24e978a6fbb5cc18a46d"
+ },
+ "files": {
+  "series": "figures/u1d_book_eps_series.png",
+  "single": [
+   "figures/u1d_book_eps_0p1.png",
+   "figures/u1d_book_eps_0p05.png",
+   "figures/u1d_book_eps_0p025.png",
+   "figures/u1d_book_eps_0p0125.png",
+   "figures/u1d_book_eps_0p00625.png"
+  ]
+ },
+ "commit": "37310f8956249e8a5eeb6c4a56bac25e29354bcc",
+ "tree_dirty": false,
+ "commit_read": "at the start of the run",
+ "versions": {
+  "python": "3.10.6",
+  "numpy": "1.25.2",
+  "scipy": "1.9.3",
+  "matplotlib": "3.6.2"
+ },
+ "host_cores_used": 16,
+ "seconds": 216
+}

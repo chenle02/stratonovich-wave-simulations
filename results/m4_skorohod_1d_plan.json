@@ -1,0 +1,113 @@
+{
+ "model": {
+  "equation": "u_tt = u_xx + u W_sigma in d = 1, u(0, x) = 1, u_t(0, x) = 0",
+  "products": "ordinary (Stratonovich, pathwise) and Wick (Skorohod) products of the same regularised noise",
+  "alpha_0": 0.5,
+  "alpha": 0.5,
+  "regularisation": "Gaussian (the deck's picture, figures/u1d_gaussian.png): W convolved with Gaussian mollifiers of standard deviation sigma in t and in x; covariance (p_(2 sigma^2) * |.|^(-1/2))(s - t) (p_(2 sigma^2) * |.|^(-1/2))(x - y). Not the book's regularisation in time.",
+  "sigma": 0.05
+ },
+ "grid": {
+  "dx": 0.01,
+  "dt": 0.005,
+  "X": 10.0,
+  "T": 3.0,
+  "box": "rigorous: dt = dx/2, half-width >= X + 2T + 2dx (no wrap reaches the window)",
+  "window": "|x| <= X; observations are averages over the window"
+ },
+ "sampler": {
+  "method": "2-D circulant embedding (pad 2, smooth continuation), W1 and W2 the real and imaginary parts of one transform",
+  "embedding_tolerance": 1e-06,
+  "on_failure": "the run stops (a failed run, not a warning)"
+ },
+ "unit": "one seed group = one draw of (W1, W2); its observation averages over the window and over the copies of the draw: u^2 and u over W1, -W1, W2, -W2; |u|^2 over eta, -eta, i eta, -i eta; u(eta) alone (no rotation) for the check E u(eta) = 1. Standard errors are across seed groups only.",
+ "report_times": [
+  0.1,
+  0.2,
+  0.3,
+  0.4,
+  0.5,
+  0.6,
+  0.7,
+  0.8,
+  0.9,
+  1.0,
+  1.1,
+  1.2,
+  1.3,
+  1.4,
+  1.5,
+  1.6,
+  1.7,
+  1.8,
+  1.9,
+  2.0,
+  2.1,
+  2.2,
+  2.3,
+  2.4,
+  2.5,
+  2.6,
+  2.7,
+  2.8,
+  2.9,
+  3.0
+ ],
+ "table_times": [
+  0.5,
+  1.0,
+  1.5,
+  2.0
+ ],
+ "estimates": {
+  "a(t)": "E u_Str^2 - 1",
+  "b(t)": "E u_Sk^2 - 1",
+  "a(t) - b(t)": "from the per-group differences (paired)",
+  "E u_Str - 1": "ordinary mean minus 1",
+  "E u(eta) - 1": "check of E u_Sk = 1 without rotations"
+ },
+ "batches": {
+  "A": {
+   "groups": 1000,
+   "seeds": [
+    3000000,
+    3000999
+   ]
+  },
+  "B": {
+   "groups": 1000,
+   "seeds": [
+    4000000,
+    4000999
+   ]
+  }
+ },
+ "shown_batch": "A",
+ "diagnostic": {
+  "rule": "in time order over report_times, on a and b together: the relative standard error of the EXCESS (standard error of a over a, of b over b) is below 0.05; stop at the first time at which either fails and show nothing past the last passing time. Applied to each batch separately; the figure uses batch A.",
+  "threshold": 0.05,
+  "descriptive": "at each shown time the largest share of one seed group in the sum of the per-group excesses (not a condition; a relative standard error below 5 percent already bounds it by about 5.1 percent at 1000 groups)",
+  "what_it_is": "a prespecified diagnostic on the observed sample and no more: a tail that no draw has seen passes it; nothing is called reliable because it passed"
+ },
+ "separation": "said only at shown times where a - b exceeds two standard errors in both batches, and where a, b and a - b of the two batches agree within their standard errors (difference below 2 combined standard errors)",
+ "gridcheck": {
+  "groups": 200,
+  "seeds": [
+   5000000,
+   5000199
+  ],
+  "fine": {
+   "dx": 0.005,
+   "dt": 0.0025
+  },
+  "method": "noise drawn on the fine grid (same box), run there, and restricted to the base grid (every second point and time level), run there; paired per-group differences fine minus base of a, b and a - b at the table times"
+ },
+ "order_two": "E X_1^2 and 2 E X_2 at this width by quadrature (strwave/moments.py, time_reg heat): order-two approximations of b and of a, not the moments",
+ "figure": {
+  "file": "figures/skorohod_vs_stratonovich_1d.png",
+  "quantity": "the excess E u^2 - 1 on a logarithmic axis, chosen BEFORE the reported runs from the pilot below: from t = 0.1 to t = 2.5 the excess spans about five decades, so on a linear axis of E u^2 the curves and the order-two approximations are indistinguishable before t of about 1.5",
+  "bands": "pointwise, two estimated standard errors",
+  "panel": "one panel, 1299 px wide at 300 dpi (11 cm), 8 pt ticks"
+ },
+ "pilot": "60 groups, seeds 9_000_000 to 9_000_059, T = 4, same model and grid; used only to choose T, the time grid and the axis (relative standard error of the excess about 11 percent at t = 2 with 60 groups); its numbers are not reported"
+}

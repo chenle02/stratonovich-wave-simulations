@@ -1,0 +1,106 @@
+{
+ "what": "time covariance of the noise, alpha_0 = 1/2, under the book's Laplace cutoff and under the Gaussian mollifier, from exact formulas; no wave is solved",
+ "formulas": {
+  "book": "kappa_delta(u) = |u|^(-1/2) P(1/2, |u|/delta) = erf(sqrt(|u|/delta)) / sqrt(|u|); kappa_delta(0) = delta^(-1/2) / Gamma(3/2)",
+  "gaussian": "E|u + sqrt(2) eps Z|^(-1/2) (noise mollified at standard deviation eps, covariance smoothed at sqrt(2) eps), closed form through 1F1"
+ },
+ "book_cutoffs": [
+  0.1,
+  0.05,
+  0.025,
+  0.0125,
+  0.00625
+ ],
+ "gaussian_widths": [
+  0.4,
+  0.2,
+  0.1,
+  0.05,
+  0.025
+ ],
+ "gaussian_ratio_max": 1.374261,
+ "gaussian_ratio_argmax_u_over_eps": 1.587151,
+ "gaussian_ratio_max_by_quadrature": 1.374261,
+ "gaussian_ratio_crosses_one_at_u_over_eps": 0.509706,
+ "gaussian_ratio_above_one": "on |u|/eps in [0, 6] the Gaussian ratio is below one before gaussian_ratio_crosses_one_at_u_over_eps and above it after, with largest value gaussian_ratio_max",
+ "book_ratio_increasing": true,
+ "book_ratio_nondecreasing_to_50": true,
+ "book_ratio_at_most_one": true,
+ "book_ratio_checked_on": "strictly increasing on |u|/delta in [0, 6] (1201 points); non-decreasing and at most 1 on [0, 50] (200001 points), where it reaches 1 to double precision; analytically P(1/2, r) = erf(sqrt r) increases strictly to 1",
+ "book_ratio_at_u_over_delta_1_2_6": [
+  0.842701,
+  0.9545,
+  0.999468
+ ],
+ "kappa_delta_0_times_sqrt_delta": 1.128379,
+ "kappa_delta_0_times_sqrt_delta_exact": "1/Gamma(3/2) = 2/sqrt(pi)",
+ "kappa_delta_0_times_sqrt_delta_per_cutoff": {
+  "0.1": 1.1283791670955128,
+  "0.05": 1.1283791670955128,
+  "0.025": 1.1283791670955128,
+  "0.0125": 1.1283791670955128,
+  "0.00625": 1.1283791670955128
+ },
+ "kappa_delta_0_times_sqrt_delta_per_cutoff_by_quadrature": {
+  "0.1": 1.1283791670955128,
+  "0.05": 1.1283791670955128,
+  "0.025": 1.1283791670955128,
+  "0.0125": 1.1283791670955128,
+  "0.00625": 1.1283791670955128
+ },
+ "quadrature_check": {
+  "book_max_rel_diff": 4.793321357083635e-15,
+  "gaussian_max_rel_diff": 3.9901968265091286e-10,
+  "how": "book: Gamma(1/2)^-1 int_0^(1/delta) e^(-lambda u) lambda^(-1/2) d lambda with lambda = s^2; Gaussian: int |y|^(-1/2) times the normal density of mean u and variance 2 eps^2, y = +-s^2; scipy quad, relative tolerance 1e-13; at |u| = 0 and 25 lags from 0.001 to 1 (Gaussian also 2 and 5), every width of the series"
+ },
+ "depends_on_scaled_variable_only": {
+  "book_max_abs_diff_across_cutoffs": 6.661338147750939e-16,
+  "gaussian_max_abs_diff_across_widths": 1.3322676295501878e-15,
+  "on": "|u|/width in [0, 6], 1201 points, the five widths of each series"
+ },
+ "files": [
+  "figures/time_kernel_book_cutoffs.png",
+  "figures/time_kernel_ratio.png",
+  "figures/time_kernel_book_cutoffs.dat",
+  "figures/time_kernel_ratio.dat"
+ ],
+ "tables": {
+  "figures/time_kernel_book_cutoffs.dat": {
+   "columns": [
+    "u",
+    "full",
+    "d0p1",
+    "d0p05",
+    "d0p025",
+    "d0p0125",
+    "d0p00625"
+   ],
+   "rows": 200,
+   "sha256": "ac3b049a4c00e93c76249d67fc8356bb43b9e3b2bb7e0f9e5e65c5ddcf2b41fa",
+   "max_rel_diff_table_vs_formula_evaluated_again_at_the_table_argument": 4.307141228735271e-11,
+   "format": "one header row, space separated, %.10e",
+   "grid": "|u| from 0.001 to 1, 200 points evenly spaced in log|u|; column d0p1 is the cutoff delta = 0.1 (p for the decimal point), and so on"
+  },
+  "figures/time_kernel_ratio.dat": {
+   "columns": [
+    "x",
+    "book",
+    "gaussian"
+   ],
+   "rows": 301,
+   "sha256": "3d7a128f55cb5223fea3bd94cee177b879bc050bc47fde20be109df519a386a3",
+   "max_rel_diff_table_vs_formula_evaluated_again_at_the_table_argument": 4.734783584978732e-11,
+   "format": "one header row, space separated, %.10e",
+   "grid": "x = |u|/width = 6 s^2, s = 0, 1/300, ..., 1 (301 points, x = 0 included, fine near 0)"
+  }
+ },
+ "commit": "21c295158772fdd5198c1594a98c6949ae1812c2",
+ "tree_dirty": false,
+ "commit_read": "at the start of the run",
+ "versions": {
+  "python": "3.10.6",
+  "numpy": "1.25.2",
+  "scipy": "1.9.3",
+  "matplotlib": "3.6.2"
+ }
+}

@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stratonovich wave simulations</title>
+<meta name="description" content="Simulations of the wave equation with multiplicative space-time Gaussian noise in the Stratonovich sense: pictures, a movie, and the method with its checks.">
+<link rel="stylesheet" href="assets/style.css">
+<script>
+  window.MathJax = { tex: { inlineMath: [['\\(', '\\)']] } };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="index.html">Stratonovich wave simulations</a>
+  <nav>
+    <a href="#gallery">Gallery</a>
+    <a href="#method">How it is made</a>
+    <a href="#limits">What it is not</a>
+    <a href="methodology.html">Methodology</a>
+    <a href="method.pdf">PDF</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <p class="kicker">The hyperbolic Anderson model, in dimensions one and two</p>
+      <h1>A wave, multiplied by noise</h1>
+      <p class="lede">Simulations of the wave equation driven by a multiplicative Gaussian noise
+        that is rough in both time and space, started from \(u \equiv 1\) at rest.</p>
+      <div class="equation">
+        \[ \partial_t^2 u = \Delta u + u\,\dot W, \qquad u(0,\cdot) = 1, \quad \partial_t u(0,\cdot) = 0, \]
+        \[ \mathbb{E}\big[\dot W(s,x)\,\dot W(t,y)\big] = |s-t|^{-1/2}\,|x-y|^{-1/2}. \]
+      </div>
+      <div class="buttons">
+        <a class="btn primary" href="#gallery">See the pictures</a>
+        <a class="btn" href="methodology.html">Read the methodology</a>
+      </div>
+    </div>
+    <figure class="movie">
+      <video src="assets/u1d_gaussian_profile.mp4" poster="assets/u1d_gaussian_profile_still.png"
+             autoplay muted loop playsinline controls preload="metadata"
+             aria-label="Movie of the profile of one sample of the solution for t from 0 to 5"></video>
+      <figcaption class="movie-cap">One sample, \(d = 1\): the profile \(x \mapsto u_\varepsilon(t,x)\) as
+        \(t\) runs from 0 to 5, on an \(\operatorname{asinh}(u_\varepsilon - 1)\) scale (linear near 1,
+        logarithmic far from it). The noise is smoothed by Gaussians of standard deviation
+        \(\varepsilon = 0.05\) in \(t\) and \(x\).</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <h2>What is being simulated</h2>
+    <p class="intro">The book <em>Stratonovich Waves Driven by Space-Time Gaussian Noise</em>
+      (<a href="https://arxiv.org/abs/2611.23014">arXiv:2611.23014</a>,
+      <a href="https://chenle02.github.io/stratonovich-ham-second-moment/">companion site</a>)
+      constructs the Stratonovich solution by taking its stated regularisation widths to zero.
+      Here we solve equations at positive widths, including a separate Gaussian regularisation.
+      Every reported simulation of the Riesz-noise model solves the <strong>regularised</strong>
+      equation at a stated positive width, and none of them takes a limit. Two regularisations appear, named by what
+      they do in time: a Gaussian mollifier, smooth in time, and <strong>not</strong> the book's;
+      and the book's own Laplace cutoff \(\kappa_\delta\), rough in time at every width. Each
+      picture says which one it uses.</p>
+    <p class="intro">The simulations illustrate the model. They are not evidence for the book's
+      theorems, which are long-time statements about the second moment.</p>
+  </div>
+</section>
+
+<section class="section alt" id="gallery">
+  <div class="wrap">
+    <h2>Gallery</h2>
+    <p class="intro">The heat maps and the movie each show one realisation of the regularised
+      equation, the first seed of its run, not selected. The second-moment plot averages 1000 seed
+      groups, and the covariance plot is evaluated from exact formulas. Each gallery figure has a manifest
+      in <code>figures/</code> recording how it was made. Solution heat maps colour
+      \(\operatorname{asinh}(u-1)\): white is the initial value 1, red above, blue below; the
+      noise panels have their own scale, centred at zero.</p>
+    <div class="gallery">
+
+      <article class="card wide">
+        <figure><img src="assets/u1d_gaussian_with_noise.png" loading="lazy"
+             alt="Left: the smoothed noise as a heat map in x and t. Right: the simulated solution, with cone-shaped features."></figure>
+        <div class="body">
+          <span class="tag gauss">Gaussian, \(\varepsilon = 0.05\)</span>
+          <h3>The noise and the wave it drives</h3>
+          <p>Left, the smoothed noise on \(|x| \le 10\), \(0 \le t \le 5\); right, the solution
+            \(u_\varepsilon\) it drives. The solution shows cone-shaped features. Deep blue is below 0: the solution changes sign.</p>
+          <code class="file">figures/u1d_gaussian_with_noise.png</code>
+        </div>
+      </article>
+
+      <article class="card">
+        <figure><img src="assets/u1d_gaussian_eps_series.png" loading="lazy"
+             alt="Five heat maps of the same realisation at decreasing smoothing widths."></figure>
+        <div class="body">
+          <span class="tag gauss">Gaussian, five widths</span>
+          <h3>One realisation, five smoothing widths</h3>
+          <p>The same draw of the noise at \(\varepsilon = 0.4, 0.2, 0.1, 0.05, 0.025\).
+            The profiles at consecutive widths differ by 23.92%, 7.10%, 3.99% and 1.91%: relative \(L^2\)
+            differences over \(|x| \le 10\) at \(t = 5\), divided by the norm of the
+            narrower-width profile. These are differences of one sample on one grid, not a limit
+            and not a rate.</p>
+          <code class="file">figures/u1d_gaussian_eps_series.png</code>
+        </div>
+      </article>
+
+      <article class="card">
+        <figure><img src="assets/u1d_book_eps_series.png" loading="lazy"
+             alt="Five heat maps of one realisation under the book's regularisation at decreasing time cutoffs."></figure>
+        <div class="body">
+          <span class="tag book">The book's cutoff, five \(\delta\)</span>
+          <h3>One sample at five of the book's time cutoffs</h3>
+          <p>One draw at \(\delta = 0.1, 0.05, 0.025, 0.0125, 0.00625\), with the spatial
+            variance held at \(\epsilon = 0.0025\) (standard deviation 0.05). The profiles at consecutive cutoffs
+            differ by 26.83%, 40.55%, 6.03% and 46.30% (relative \(L^2\) over \(|x| \le 10\) at
+            \(t = 5\), the narrower cutoff as reference): not monotone over the cutoffs tested.
+            One sample on one grid says nothing about a limit.</p>
+          <code class="file">figures/u1d_book_eps_series.png</code>
+        </div>
+      </article>
+
+      <article class="card">
+        <figure><img src="assets/u2d_gaussian.png" loading="lazy"
+             alt="Three square heat maps of the solution in the plane at times 1, 2 and 3."></figure>
+        <div class="body">
+          <span class="tag gauss">Gaussian, \(d = 2\)</span>
+          <h3>In the plane</h3>
+          <p>One sample on \(|x_i| \le 4\) at \(t = 1, 2, 3\), smoothing of standard deviation
+            0.1. Against the same draw at width 0.05, \(u\) changes over the square by 6.70%,
+            4.93% and 5.54% (relative \(L^2\) at each time, divided by the norm of the width-0.05
+            profile). The three times were fixed before the run, with the rule that the display
+            stops at the first of them where this change reaches 10%; all three passed.</p>
+          <code class="file">figures/u2d_gaussian.png</code>
+        </div>
+      </article>
+
+      <article class="card">
+        <figure><img src="assets/u2d_book_cutoff.png" loading="lazy"
+             alt="Three square heat maps of the solution in the plane under the book's regularisation."></figure>
+        <div class="body">
+          <span class="tag book">The book's cutoff, \(\delta = 0.1\), \(d = 2\)</span>
+          <h3>In the plane, with the book's noise</h3>
+          <p>One sample with the book's regularisation, time cutoff \(\delta = 0.1\) and spatial
+            variance \(\epsilon = 0.01\), at \(t = 1, 2, 3\).</p>
+          <code class="file">figures/u2d_book_cutoff.png</code>
+        </div>
+      </article>
+
+      <article class="card">
+        <figure><img class="narrow-img" src="assets/time_kernel_ratio.png" loading="lazy"
+             alt="Two curves of smoothed time covariance over the unsmoothed one, as functions of lag over width."></figure>
+        <div class="body">
+          <span class="tag moments">No wave solved</span>
+          <h3>Two ways to smooth the noise in time</h3>
+          <p>Each smoothed time covariance divided by \(|u|^{-1/2}\). The book's cutoff
+            \(\operatorname{erf}(\sqrt{|u|/\delta})\) stays below one. On the plotted interval
+            \(0 \le |u|/\varepsilon \le 6\) the Gaussian ratio crosses one near 0.510 and peaks
+            at about 1.374, near \(|u|/\varepsilon = 1.587\). Both ratios are extended
+            continuously to zero at lag zero.</p>
+          <code class="file">figures/time_kernel_ratio.png</code>
+        </div>
+      </article>
+
+      <article class="card">
+        <figure><img src="assets/u1d_book_cutoff_with_noise.png" loading="lazy"
+             alt="Left: the book's regularised noise, rough in time. Right: the solution."></figure>
+        <div class="body">
+          <span class="tag book">The book's cutoff, \(\delta = 0.00625\), \(\epsilon = 0.0025\)</span>
+          <h3>Rough in time</h3>
+          <p>Time cutoff \(\delta = 0.00625\); spatial Gaussian variance \(\epsilon = 0.0025\)
+            (standard deviation 0.05). The book's time covariance is a mixture of exponentials.
+            The left panel shows horizontal streaks in one discretised noise draw; the right
+            panel shows the solution it drives.</p>
+          <code class="file">figures/u1d_book_cutoff_with_noise.png</code>
+        </div>
+      </article>
+
+      <article class="card wide">
+        <figure><img src="assets/skorohod_vs_stratonovich_1d.png" loading="lazy"
+             alt="Log-scale plot of the second-moment excess against time for the ordinary and the Wick product, with dashed order-two approximations."></figure>
+        <div class="body">
+          <span class="tag moments">Second moments, 1000 seed groups</span>
+          <h3>Two products of one model: Stratonovich against Skorohod</h3>
+          <p>For the same Gaussian-smoothed model (standard deviation 0.05 in \(t\) and \(x\),
+            \(d = 1\)), the excess \(\mathbb{E}u^2 - 1\) of the ordinary product (Stratonovich)
+            and of the Wick product (Skorohod): Monte Carlo over 1000 seed groups (batch A) on the grid
+            \(h = 0.01\), \(\Delta t = 0.005\), each averaged over \(|x| \le 10\), with pointwise
+            bands of \(\pm 2\) estimated standard errors across seed groups; dashed, the order-two terms at
+            this width. The display stops at the first report time at which either estimated
+            excess is non-positive or has a relative standard error of at least 5%, a rule fixed
+            in advance; for batch A that is \(t = 2.7\), so the curves end at \(t = 2.6\). With \(W_1, W_2\)
+            independent copies of the regularised noise and \(\eta = (W_1 + iW_2)/\sqrt2\),
+            \(\mathbb{E}\,|u(\eta)|^2 = \mathbb{E}\,u_{\mathrm{Sk}}^2\) and
+            \(\mathbb{E}\,u(\eta) = 1\): the complex field gives second moments and the mean, not
+            a sample of the Skorohod solution.</p>
+          <code class="file">figures/skorohod_vs_stratonovich_1d.png</code>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section class="section" id="method">
+  <div class="wrap">
+    <h2>How it is made</h2>
+    <p class="intro">Four steps, each with numbers in the repository. The
+      <a href="methodology.html">methodology page</a> gives the formulas, reports the checks,
+      and cites the simulation records and figure manifests.</p>
+    <div class="steps">
+      <div class="step"><h3>Sample the noise</h3>
+        <p>Circulant embedding of the product covariance with fast Fourier transforms; the time
+          direction of the book's planar run uses a symmetric matrix square root instead. The gallery
+          manifests report the covariance error on the lags used for circulant embedding, after
+          negative eigenvalues are clipped. Within each width comparison the widths share one coupled draw.</p></div>
+      <div class="step"><h3>Solve the wave</h3>
+        <p>A leapfrog scheme on a periodic box, formally second order for smooth potentials:
+          observed orders 1.98 to 2.00 against exact solutions in \(d = 1\), about 0.6 in a
+          refinement with rough noise in \(d = 2\). Where the box meets the bound of the method
+          note, the periodic wrap cannot reach the shown window. For the two one-dimensional
+          pictures of the book's regularisation, shrinking the box by 1 on each side with the same
+          noise gave zero recorded change on \(|x| \le 10\) at \(t = 5\) and
+          \(\delta = 0.00625\).</p></div>
+      <div class="step"><h3>Check before drawing</h3>
+        <p>Sampled covariances against their targets, the order-two moments against Monte Carlo,
+          matched grid refinement, and the sensitivity to the width on a fixed grid, each with its
+          numbers.</p></div>
+      <div class="step"><h3>Record everything</h3>
+        <p>Each gallery figure has a manifest recording what applies to it: parameters, grid, seeds,
+          array hashes, sampling diagnostics, and the commit with whether the code
+          (<code>strwave/</code>, <code>scripts/</code>) was clean. The README lists the commands
+          that regenerate them.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section alt" id="limits">
+  <div class="wrap">
+    <h2>What these pictures are not</h2>
+    <p class="intro">Stated as plainly as the results. The full list is
+      <a href="methodology.html#S:not">"What is not established"</a> in the methodology.</p>
+    <ul class="limits">
+      <li>Not a limit. Nothing here takes the width to zero. Under the book's regularisation, the
+        three-cutoff sample (a different draw from the five-cutoff picture) changes by 30.64% when
+        \(\delta\) is halved from 0.0125 to 0.00625 (relative \(L^2\) over \(|x| \le 10\) at
+        \(t = 5\), against the narrower profile).</li>
+      <li>Not evidence for the book's theorems, which concern the second moment at long times.
+        Such moments can be driven by rare large values that one sample is unlikely to show.</li>
+      <li>One seed per sample picture. Each heat map shows one realisation, the first of its run.</li>
+      <li>The Gaussian regularisation is not the book's in time, and the Skorohod comparison
+        concerns the regularised equation at width 0.05.</li>
+      <li>The complex-noise field is a device for second moments, not a Skorohod sample.</li>
+      <li>A Monte Carlo diagnostic is not a tail bound: a tail no draw has seen passes it.</li>
+    </ul>
+    <p class="callout">The README lists the commands that regenerate the published figures, the
+      reported runs and this site, with rough run times for the long ones.</p>
+  </div>
+</section>
+
+<footer class="foot">
+  <p>Code and pictures under the MIT License, © 2026 Le Chen.</p>
+  <p>The simulations illustrate the model; they do not test the theorems of the book.</p>
+</footer>
+</body>
+</html>
