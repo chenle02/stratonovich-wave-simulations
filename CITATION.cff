@@ -11,7 +11,7 @@ authors:
   affiliation: Auburn University
   orcid: "https://orcid.org/0000-0001-8010-136X"
 license: MIT
-version: "1.0.1"
+version: "1.0.2"
 date-released: "2026-12-14"
 repository-code: https://github.com/chenle02/stratonovich-wave-simulations
 url: https://chenle02.github.io/stratonovich-wave-simulations/
