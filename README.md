@@ -222,6 +222,30 @@ file `results/m4_skorohod_1d_plan.json` is a design fixed before the runs and re
 measured, so reruns with a different thread count are not claimed to be
 bit-identical.
 
+## AI use
+
+Most of this work was done by Amy, Le Chen's AI research system, under Le Chen's
+instructions. Amy is described in the Preface of the book *Stratonovich Waves Driven by
+Space-Time Gaussian Noise* ([arXiv:2611.23014](https://arxiv.org/abs/2611.23014), section
+"How this book was written"): she is not a single language model but a research
+environment, with written rules for how the work is done, a research library, and
+interfaces through which a language model can use them. She is model-agnostic: in the
+Preface's picture, Le Chen built the car and keeps it up, the models are the fuel, and he
+is the driver.
+
+Here the models working within Amy wrote the code and the tests, ran the simulations, drew
+the pictures and the movie, and wrote the method note, the website and this README.
+Anthropic Claude models did this work; OpenAI GPT-6.2 Sol, run through Codex, reviewed the
+documentation against the manifests and run records, and a separate review read the release
+candidate before publication. Le Chen drove the work: he chose what to simulate and how to
+present it, set and revised the ground rules, decided which results to keep, and authorised
+each publication step. The checks and their limits are stated in
+[`docs/method.pdf`](docs/method.pdf).
+
+Amy is not an author, because she cannot be held responsible for what she produces; that
+responsibility rests with Le Chen, who set up and ran the work and is responsible for what
+it reports.
+
 ## Citation
 
 Please cite the archived release: Le Chen, *Stratonovich wave simulations*, Zenodo,

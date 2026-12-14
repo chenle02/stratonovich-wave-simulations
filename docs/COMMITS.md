@@ -150,10 +150,10 @@ Provenance records:
 
 Mentioned in:
 - `docs/method.pdf`: same citation in the PDF built from `docs/method.tex`
-- `docs/method.tex`: review baseline of the method note: line 541: “was reviewed at commit \texttt{bec20a4}…”
-- `docs/method.tex`: review baseline of the method note: line 546: “repository's documentation, not by the reviewer of \texttt{bec20a4}…”
-- `docs/methodology.html`: review baseline of the method note: line 218: “Unaudited items: anythin … ot named as reviewed. This document was reviewed at commit bec20a4…”
-- `docs/methodology.html`: review baseline of the method note: line 218: “Unaudited items: anythin … of the repository’s documentation, not by the reviewer of bec20a4…”
+- `docs/method.tex`: review baseline of the method note: line 542: “was reviewed at commit \texttt{bec20a4}…”
+- `docs/method.tex`: review baseline of the method note: line 547: “repository's documentation, not by the reviewer of \texttt{bec20a4}…”
+- `docs/methodology.html`: review baseline of the method note: line 219: “Unaudited items: anythin … ot named as reviewed. This document was reviewed at commit bec20a4…”
+- `docs/methodology.html`: review baseline of the method note: line 219: “Unaudited items: anythin … of the repository’s documentation, not by the reviewer of bec20a4…”
 
 This commit is cited for: review baseline of the method note.
 
@@ -161,8 +161,8 @@ This commit is cited for: review baseline of the method note.
 
 Mentioned in:
 - `docs/method.pdf`: same citation in the PDF built from `docs/method.tex`
-- `docs/method.tex`: wording corrections after the review of the method note: line 542: “applied at \texttt{2e38bd3}…”
-- `docs/methodology.html`: wording corrections after the review of the method note: line 218: “Unaudited items: anythin … with the two wording corrections of that review applied at 2e38bd3…”
+- `docs/method.tex`: wording corrections after the review of the method note: line 543: “applied at \texttt{2e38bd3}…”
+- `docs/methodology.html`: wording corrections after the review of the method note: line 219: “Unaudited items: anythin … with the two wording corrections of that review applied at 2e38bd3…”
 
 This commit is cited for: wording corrections after the review of the method note.
 

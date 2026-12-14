@@ -32,7 +32,10 @@ abstract: >-
   the Skorohod second moment through a complex-noise identity. Every run has a
   manifest; the method note states the checks with their numbers and what the
   computations do not establish. The simulations illustrate the model of the
-  book arXiv:2611.23014; they do not test its theorems.
+  book arXiv:2611.23014; they do not test its theorems. Most of the work was
+  done by Amy, Le Chen's AI research system (described in the Preface of the
+  book), under Le Chen's instructions; Le Chen drove the work and is responsible
+  for what it reports (README, AI use).
 keywords:
 - stochastic partial differential equations
 - stochastic wave equation
