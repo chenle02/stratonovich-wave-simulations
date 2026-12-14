@@ -1,5 +1,7 @@
 # Stratonovich wave simulations
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25214827.svg)](https://doi.org/10.5281/zenodo.25214827)
+
 <p align="center">
   <img src="figures/u1d_gaussian_with_noise.png" width="88%"
        alt="Left: a smoothed space-time Gaussian noise. Right: the simulated solution, with cone-shaped features.">
@@ -219,6 +221,13 @@ commit it ran at and whether `strwave/` or `scripts/` had local changes (`tree_d
 file `results/m4_skorohod_1d_plan.json` is a design fixed before the runs and records neither. No agreement across thread counts has been
 measured, so reruns with a different thread count are not claimed to be
 bit-identical.
+
+## Citation
+
+Please cite the archived release: Le Chen, *Stratonovich wave simulations*, Zenodo,
+[doi:10.5281/zenodo.25214827](https://doi.org/10.5281/zenodo.25214827) (all versions; each
+release also has its own version DOI). [`CITATION.cff`](CITATION.cff) holds the same
+metadata for GitHub's "Cite this repository" and for reference managers.
 
 ## License
 

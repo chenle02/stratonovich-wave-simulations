@@ -1,0 +1,56 @@
+cff-version: 1.2.0
+message: >-
+  If you use this software or its results, please cite it using the metadata
+  below and record the release you used. The releases are archived on Zenodo,
+  DOI 10.5281/zenodo.25214827 (all versions).
+title: 'Stratonovich wave simulations'
+type: software
+authors:
+- family-names: Chen
+  given-names: Le
+  affiliation: Auburn University
+  orcid: "https://orcid.org/0000-0001-8010-136X"
+license: MIT
+version: "1.0.1"
+date-released: "2026-12-14"
+repository-code: https://github.com/chenle02/stratonovich-wave-simulations
+url: https://chenle02.github.io/stratonovich-wave-simulations/
+doi: 10.5281/zenodo.25214827
+identifiers:
+- type: doi
+  value: 10.5281/zenodo.25214827
+  description: Concept DOI (all versions; resolves to the latest release)
+- type: doi
+  value: 10.5281/zenodo.25214828
+  description: Version DOI of v1.0.0, the first archived release
+abstract: >-
+  Numerical illustrations of the Stratonovich wave equation
+  u_tt = Laplacian u + u W with u(0) = 1 and u_t(0) = 0, driven by space-time
+  Gaussian noise with Riesz-type covariance (alpha = alpha_0 = 1/2), solved at
+  positive regularisation widths in dimensions one and two: noise sampling by
+  circulant embedding, a leapfrog solver, order-two moment coefficients, and
+  the Skorohod second moment through a complex-noise identity. Every run has a
+  manifest; the method note states the checks with their numbers and what the
+  computations do not establish. The simulations illustrate the model of the
+  book arXiv:2611.23014; they do not test its theorems.
+keywords:
+- stochastic partial differential equations
+- stochastic wave equation
+- hyperbolic Anderson model
+- Stratonovich integral
+- Skorohod integral
+- Gaussian noise
+- numerical simulation
+references:
+- type: book
+  title: 'Stratonovich Waves Driven by Space-Time Gaussian Noise'
+  authors:
+  - family-names: Chen
+    given-names: Le
+    affiliation: Auburn University
+  year: 2026
+  identifiers:
+  - type: other
+    value: "arXiv:2611.23014"
+    description: arXiv preprint
+  url: "https://arxiv.org/abs/2611.23014"
