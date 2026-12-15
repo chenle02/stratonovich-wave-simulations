@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Stratonovich wave simulations</title>
-<meta name="description" content="Simulations of the wave equation with multiplicative space-time Gaussian noise in the Stratonovich sense: pictures, a movie, and the method with its checks.">
+<meta name="description" content="Simulations of the wave equation with multiplicative space-time Gaussian noise in the Stratonovich sense: pictures, movies, and the method with its checks.">
 <link rel="stylesheet" href="assets/style.css">
 <script>
   window.MathJax = { tex: { inlineMath: [['\\(', '\\)']] } };
@@ -16,6 +16,7 @@
   <a class="brand" href="index.html">Stratonovich wave simulations</a>
   <nav>
     <a href="#gallery">Gallery</a>
+    <a href="#movies">Movies</a>
     <a href="#method">How it is made</a>
     <a href="#limits">What it is not</a>
     <a href="methodology.html">Methodology</a>
@@ -72,7 +73,7 @@
 <section class="section alt" id="gallery">
   <div class="wrap">
     <h2>Gallery</h2>
-    <p class="intro">The heat maps and the movie each show one realisation of the regularised
+    <p class="intro">The heat maps and the movies each show one realisation of the regularised
       equation, the first seed of its run, not selected. The second-moment plot averages 1000 seed
       groups, and the covariance plot is evaluated from exact formulas. Each gallery figure has a manifest
       in <code>figures/</code> recording how it was made. Solution heat maps colour
@@ -204,7 +205,52 @@
   </div>
 </section>
 
-<section class="section" id="method">
+<section class="section" id="movies">
+  <div class="wrap">
+    <h2>Movies</h2>
+    <p class="intro">Each movie draws the profiles \(x \mapsto u(t,x)\) on \(|x| \le 10\) of one
+      series of the gallery, one line per width, as \(t\) runs from 0 to 5, on the
+      \(\operatorname{asinh}(u-1)\) scale. Before drawing, the script recomputes from the run's
+      arrays the differences between consecutive widths at \(t = 5\) and checks them against the
+      run's manifest, so each movie shows the run of its gallery picture.</p>
+    <div class="gallery">
+
+      <article class="card">
+        <figure><video src="assets/u1d_gaussian_eps_series_profile.mp4"
+             poster="assets/u1d_gaussian_eps_series_profile_still.png" controls muted loop playsinline
+             preload="metadata"
+             aria-label="Movie: one sample at five Gaussian widths, the profiles for t from 0 to 5"></video></figure>
+        <div class="body">
+          <span class="tag gauss">Gaussian, five widths</span>
+          <h3>One sample, five smoothing widths, in motion</h3>
+          <p>The same draw of the noise at \(\varepsilon = 0.4, 0.2, 0.1, 0.05, 0.025\), from yellow
+            (widest) to dark blue (narrowest). At \(t = 5\) consecutive widths differ by 23.92%, 7.10%,
+            3.99% and 1.91%. One sample on one grid, not a limit and not a rate.</p>
+          <code class="file">figures/u1d_gaussian_eps_series_profile.mp4</code>
+        </div>
+      </article>
+
+      <article class="card">
+        <figure><video src="assets/u1d_book_eps_series_profile.mp4"
+             poster="assets/u1d_book_eps_series_profile_still.png" controls muted loop playsinline
+             preload="metadata"
+             aria-label="Movie: one sample under the book's time cutoff at five values of delta, the profiles for t from 0 to 5"></video></figure>
+        <div class="body">
+          <span class="tag book">Book's cutoff, five \(\delta\)</span>
+          <h3>One sample, five time cutoffs, in motion</h3>
+          <p>A draw of the book's regularised noise at \(\delta = 0.1, 0.05, 0.025, 0.0125, 0.00625\),
+            with the spatial variance \(\varepsilon = 0.0025\) fixed. At \(t = 5\) consecutive cutoffs
+            differ by 26.83%, 40.55%, 6.03% and 46.30%: not monotone over these cutoffs. The run
+            checked its periodic box for the final-time profile only, not for every time shown.</p>
+          <code class="file">figures/u1d_book_eps_series_profile.mp4</code>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section class="section alt" id="method">
   <div class="wrap">
     <h2>How it is made</h2>
     <p class="intro">Four steps, each with numbers in the repository. The
@@ -237,7 +283,7 @@
   </div>
 </section>
 
-<section class="section alt" id="limits">
+<section class="section" id="limits">
   <div class="wrap">
     <h2>What these pictures are not</h2>
     <p class="intro">Stated as plainly as the results. The full list is

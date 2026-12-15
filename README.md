@@ -1,6 +1,26 @@
 # Stratonovich wave simulations
 
+*Pictures and movies of the hyperbolic Anderson model, with the method and its checks*
+
+[![Release v1.0.3](https://img.shields.io/badge/release-v1.0.3-blue)](CHANGELOG.md)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25214827.svg)](https://doi.org/10.5281/zenodo.25214827)
+[![License: MIT](https://img.shields.io/badge/license-MIT-lightgrey)](LICENSE)
+[![Website](https://img.shields.io/badge/website-pictures%20and%20movies-blue)](https://chenle02.github.io/stratonovich-wave-simulations/)
+[![Method note](https://img.shields.io/badge/method%20note-PDF-blue)](docs/method.pdf)
+[![Book: arXiv:2611.23014](https://img.shields.io/badge/book-arXiv%3A2611.23014-b31b1b)](https://arxiv.org/abs/2611.23014)
+[![Python 3.10](https://img.shields.io/badge/python-3.10-blue)](#rerunning-from-a-clean-clone)
+
+**Contents:**
+[Status](#status) ·
+[Gallery](#gallery) ·
+[Movies](#movies) ·
+[Ground rules](#ground-rules) ·
+[The regularised noise](#the-regularised-noise-two-variants) ·
+[Layout](#layout) ·
+[Rerunning](#rerunning-from-a-clean-clone) ·
+[AI use](#ai-use) ·
+[Citation](#citation) ·
+[License](#license)
 
 <p align="center">
   <img src="figures/u1d_gaussian_with_noise.png" width="88%"
@@ -41,7 +61,7 @@ written up for a reader who has not seen the code in
 
 `docs/` is also a static website, ready for GitHub Pages (publish the committed `docs/`
 folder; the LaTeX build files there are git-ignored and not part of it):
-`docs/index.html` is the front page with the pictures and the movie, and
+`docs/index.html` is the front page with the pictures and the movies, and
 `docs/methodology.html` is the method note as a web page, generated from
 `docs/method.tex` by `scripts/build_site.py`.
 
@@ -85,8 +105,30 @@ the mean, not a Skorohod sample.</sub></td>
 </tr>
 </table>
 
-The movie `figures/u1d_gaussian_profile.mp4` shows the profile of the first sample above as t runs
-from 0 to 5.
+## Movies
+
+Each movie shows profiles `x ↦ u(t, x)` on `|x| ≤ 10` as t runs from 0 to 5, on the scale
+asinh(u - 1) (linear near the initial value 1, logarithmic far from it), 15 s without sound. The
+pictures below are their last frames (t = 5); click one to watch the movies on the
+[website](https://chenle02.github.io/stratonovich-wave-simulations/#movies), or open the `.mp4` file in `figures/`.
+
+<table>
+<tr>
+<td width="50%"><a href="https://chenle02.github.io/stratonovich-wave-simulations/#movies"><img src="figures/u1d_gaussian_eps_series_profile_still.png" alt="Last frame of the movie: the same sample at five Gaussian widths, five nearly coinciding profiles at the three narrowest widths"></a><br>
+<sub><b>One sample, five Gaussian widths</b> (ε = 0.4 to 0.025): the run of the five-width series
+above, one line per width. The script first recomputes from the run's arrays the differences between
+consecutive widths at t = 5 (23.92%, 7.10%, 3.99%, 1.91%) and checks them against the run's manifest.
+One sample on one grid, not a limit. <code>figures/u1d_gaussian_eps_series_profile.mp4</code></sub></td>
+<td width="50%"><a href="https://chenle02.github.io/stratonovich-wave-simulations/#movies"><img src="figures/u1d_book_eps_series_profile_still.png" alt="Last frame of the movie: one sample under the book's time cutoff at five values of delta, profiles that do not line up"></a><br>
+<sub><b>The book's time cutoff, five δ</b> (0.1 to 0.00625; spatial variance 0.0025 fixed): the run
+of the time-cutoff series above, checked in the same way (26.83%, 40.55%, 6.03%, 46.30% at t = 5):
+not monotone over these cutoffs. That run checked its periodic box for the final-time profile
+only, not for every time of the movie. <code>figures/u1d_book_eps_series_profile.mp4</code></sub></td>
+</tr>
+</table>
+
+The movie `figures/u1d_gaussian_profile.mp4` shows the profile of the first sample of the gallery
+(width 0.05) alone; `figures/u1d_book_cutoff_profile.mp4` does the same for the book's cutoff.
 
 ## Ground rules
 
@@ -158,13 +200,14 @@ measure. `alpha = alpha_0 = 1/2` and the amplitude is 1 throughout.
 | `scripts/` | one script for each set of numbers or figures below |
 | `results/` | numbers (JSON) and their summaries (Markdown) |
 | `figures/` | figures, each with a `.manifest.json` except `small_time_moments_1d.pdf` (see `results/M3_small_time_1d.md`) |
+| `CHANGELOG.md`, `CITATION.cff`, `llms.txt` | releases with their DOIs, citation metadata, a guide for language models |
 | `docs/` | the method note (`method.tex`, `method.pdf`) and the website (`index.html`, `methodology.html`, `assets/`, built by `scripts/build_site.py`) |
 | `out/` | raw arrays (git-ignored) |
 
 ## Rerunning from a clean clone
 
 Python 3.10 with numpy 1.25, scipy 1.9 and matplotlib 3.6; the tests also need pytest and
-mpmath. The movie needs FFmpeg with the
+mpmath. The movies need FFmpeg with the
 `libx264` encoder and `ffprobe`; the figures that use the talk's typography (`scripts/deck_fonts.py`)
 need the TeX Gyre Heros font to reproduce their lettering (matplotlib falls back to another font
 without it).
@@ -186,12 +229,14 @@ python3 scripts/delta_convergence_1d.py             # results/delta_convergence_
 python3 scripts/m2_figure_1d.py --time-reg gaussian # figures/u1d_gaussian*, 38 s on 16 FFT workers, ~20 GB
 python3 scripts/m2_movie_1d.py --name u1d_gaussian  # figures/u1d_gaussian_profile.mp4
 python3 scripts/m2_eps_series_1d.py                # figures/u1d_gaussian_eps_*, the width series of the same sample, 1 min on 16 FFT workers
+python3 scripts/m2_eps_series_movie_1d.py --series gaussian  # figures/u1d_gaussian_eps_series_profile*, the movie of that series, under 1 min
 python3 scripts/time_kernels.py                    # figures/time_kernel_*, the two time covariances (exact formulas), seconds (estimated, not recorded)
 python3 scripts/m2_figure_1d.py --time-reg book     # figures/u1d_book_cutoff*, 2 min 50 s on 16 FFT workers, ~27 GB
 python3 scripts/m2_movie_1d.py --name u1d_book_cutoff
 python3 scripts/m2_book_series_1d.py               # figures/u1d_book_eps_*, the time-cutoff series (book), 3 min 36 s on 16 FFT workers, ~28 GB;
                                                     # reads figures/u1d_book_cutoff.manifest.json (run settings) and
                                                     # figures/u1d_gaussian_eps_series.manifest.json (colour limits)
+python3 scripts/m2_eps_series_movie_1d.py --series book      # figures/u1d_book_eps_series_profile*, its movie, under 1 min
 python3 scripts/m3_small_time_1d.py --sigma 0.05 --draws 1000    # results/m3_small_time_1d_sigma0.05.json, 6 min
 python3 scripts/m3_small_time_1d.py --sigma 0.025 --draws 400     # 11 min
 python3 scripts/m3_plot_small_time_1d.py            # figures/small_time_moments_1d.pdf, results/M3_small_time_1d.md
@@ -234,7 +279,7 @@ Preface's picture, Le Chen built the car and keeps it up, the models are the fue
 is the driver.
 
 Here the models working within Amy wrote the code and the tests, ran the simulations, drew
-the pictures and the movie, and wrote the method note, the website and this README.
+the pictures and the movies, and wrote the method note, the website and this README.
 Anthropic Claude models did this work; OpenAI GPT-6.2 Sol, run through Codex, reviewed the
 documentation against the manifests and run records, and a separate review read the release
 candidate before publication. Le Chen drove the work: he chose what to simulate and how to

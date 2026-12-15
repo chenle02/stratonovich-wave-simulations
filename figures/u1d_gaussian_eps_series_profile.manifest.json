@@ -1,0 +1,55 @@
+{
+ "what": "movie of the profiles for |x| <= X at the five widths of the series u1d_gaussian_eps_series, one line per width, all from one coupled draw",
+ "run": {
+  "manifest": "figures/u1d_gaussian_eps_series.manifest.json",
+  "sha256": "d0eeeb8532062542be782f60e929dd27ddd6c6ff62520684810756ed725041a7",
+  "commit": "37310f8956249e8a5eeb6c4a56bac25e29354bcc"
+ },
+ "checked_against_run": {
+  "successive_percent_at_t5": {
+   "0.4 vs 0.2": {
+    "recomputed": 23.9229,
+    "recorded": 23.92
+   },
+   "0.2 vs 0.1": {
+    "recomputed": 7.0955,
+    "recorded": 7.1
+   },
+   "0.1 vs 0.05": {
+    "recomputed": 3.9878,
+    "recorded": 3.99
+   },
+   "0.05 vs 0.025": {
+    "recomputed": 1.9093,
+    "recorded": 1.91
+   }
+  },
+  "rule": "recomputed from the float32 arrays, within 0.01 percentage points of the recorded value; and the final-time min and max of every width within 1e-3 relative of the manifest's u_at_T"
+ },
+ "box_check_scope": "rigorous: dt = dx/2, half-width >= X + 2T + 2dx",
+ "widths": [
+  0.4,
+  0.2,
+  0.1,
+  0.05,
+  0.025
+ ],
+ "scale": "asinh(u - 1), common to all widths, limits from all five arrays",
+ "colours": "matplotlib 'plasma' at 0.85, 0.65, 0.45, 0.25, 0.05 (widest to narrowest)",
+ "movie": {
+  "file": "figures/u1d_gaussian_eps_series_profile.mp4",
+  "seconds": 15.0,
+  "fps": 25,
+  "audio": false,
+  "frames": 375,
+  "sha256": "3a53aab38b3141dad8fc187a8361b6bf35dbcb8f19a2423128b24d49c92d8225"
+ },
+ "still": {
+  "file": "figures/u1d_gaussian_eps_series_profile_still.png",
+  "frame": "the last (t = T)",
+  "sha256": "a7df565ad1696e54edef8e4767fa9ba6e243b41d55b8fe45e2742f976762e05b"
+ },
+ "made_by": "scripts/m2_eps_series_movie_1d.py",
+ "commit": "ad56e1c1e2f96bf9573acadba82dbab1c921088c",
+ "tree_dirty": false
+}

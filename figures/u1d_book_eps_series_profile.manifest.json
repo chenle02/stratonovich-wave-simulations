@@ -1,0 +1,55 @@
+{
+ "what": "movie of the profiles for |x| <= X at the five time cutoffs of the series u1d_book_eps_series, one line per width, all from one coupled draw",
+ "run": {
+  "manifest": "figures/u1d_book_eps_series.manifest.json",
+  "sha256": "380b8187ef78810eff0b35084e14546bb85e1f2a584c0ed7dea96f062328075f",
+  "commit": "37310f8956249e8a5eeb6c4a56bac25e29354bcc"
+ },
+ "checked_against_run": {
+  "successive_percent_at_t5": {
+   "0.1 vs 0.05": {
+    "recomputed": 26.8292,
+    "recorded": 26.83
+   },
+   "0.05 vs 0.025": {
+    "recomputed": 40.545,
+    "recorded": 40.55
+   },
+   "0.025 vs 0.0125": {
+    "recomputed": 6.0251,
+    "recorded": 6.03
+   },
+   "0.0125 vs 0.00625": {
+    "recomputed": 46.3008,
+    "recorded": 46.3
+   }
+  },
+  "rule": "recomputed from the float32 arrays, within 0.01 percentage points of the recorded value"
+ },
+ "box_check_scope": "certifies the final-time profile u(T) on the shown region, not every time of the plot",
+ "widths": [
+  0.1,
+  0.05,
+  0.025,
+  0.0125,
+  0.00625
+ ],
+ "scale": "asinh(u - 1), common to all widths, limits from all five arrays",
+ "colours": "matplotlib 'plasma' at 0.85, 0.65, 0.45, 0.25, 0.05 (widest to narrowest)",
+ "movie": {
+  "file": "figures/u1d_book_eps_series_profile.mp4",
+  "seconds": 15.0,
+  "fps": 25,
+  "audio": false,
+  "frames": 375,
+  "sha256": "1f678f1fac5bb4eb65a9ceba8c9629d372de65d5e95b2955326a2b332fbe4133"
+ },
+ "still": {
+  "file": "figures/u1d_book_eps_series_profile_still.png",
+  "frame": "the last (t = T)",
+  "sha256": "32e8d0760955858af4041a828879daf75796f39564a27325407ff07b3b27a5c9"
+ },
+ "made_by": "scripts/m2_eps_series_movie_1d.py",
+ "commit": "ad56e1c1e2f96bf9573acadba82dbab1c921088c",
+ "tree_dirty": false
+}

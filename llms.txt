@@ -1,0 +1,31 @@
+# Stratonovich wave simulations
+
+> Numerical simulations of the wave equation with multiplicative space-time Gaussian noise in the
+> Stratonovich sense (the hyperbolic Anderson model), u_tt = Δu + u·Ẇ with u(0) = 1, u_t(0) = 0,
+> Riesz-type noise with alpha = alpha_0 = 1/2, in dimensions one and two. Every simulation solves
+> the regularised equation at stated positive widths; none takes a limit. The simulations
+> illustrate the model of the book arXiv:2611.23014; they do not test its theorems.
+
+Read the method note before quoting a number: it states each check and what is not established.
+Every figure in `figures/` has a manifest recording how it was made; numbers come from
+`results/*.json` and the manifests, not from the prose.
+
+## Start here
+
+- [README](README.md): purpose, gallery, movies, ground rules, layout, rerun commands
+- [Method note (PDF)](docs/method.pdf), source [docs/method.tex](docs/method.tex): the method, the checks with their numbers, what is not established
+- [Commit map](docs/COMMITS.md): what was done at each development commit named in the records
+- [Changelog](CHANGELOG.md) and [citation metadata](CITATION.cff)
+
+## Code
+
+- [strwave/covariance.py](strwave/covariance.py): the regularised kernels
+- [strwave/noise.py](strwave/noise.py): circulant-embedding samplers and coupled families
+- [strwave/wave.py](strwave/wave.py): leapfrog solvers in d = 1, 2
+- [strwave/moments.py](strwave/moments.py), [strwave/wick.py](strwave/wick.py): second moments, Stratonovich and Wick
+- [scripts/](scripts/): one script for each set of numbers or figures; [tests/](tests/): `python3 -m pytest -q tests`
+
+## Optional
+
+- [Website](https://chenle02.github.io/stratonovich-wave-simulations/): pictures, movies and the method note as a web page
+- [The book](https://arxiv.org/abs/2611.23014) and its [site](https://chenle02.github.io/stratonovich-ham-second-moment/)

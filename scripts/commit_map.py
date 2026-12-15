@@ -66,6 +66,17 @@ JSON_PRODUCERS = {
     "figures/u1d_book_eps_series.manifest.json": [
         ("", "simulation and pictures", "scripts/m2_book_series_1d.py",
          ["scripts/deck_fonts.py", "scripts/m2_figure_1d.py", "scripts/m2_eps_series_1d.py"])],
+    "figures/u1d_gaussian_eps_series_profile.manifest.json": [
+        ("run", "simulation and pictures of the series the movie draws",
+         "scripts/m2_eps_series_1d.py", ["scripts/deck_fonts.py", "scripts/m2_figure_1d.py"]),
+        ("", "movie and still drawn from the series' stored arrays",
+         "scripts/m2_eps_series_movie_1d.py", ["scripts/deck_fonts.py"])],
+    "figures/u1d_book_eps_series_profile.manifest.json": [
+        ("run", "simulation and pictures of the series the movie draws",
+         "scripts/m2_book_series_1d.py",
+         ["scripts/deck_fonts.py", "scripts/m2_figure_1d.py", "scripts/m2_eps_series_1d.py"]),
+        ("", "movie and still drawn from the series' stored arrays",
+         "scripts/m2_eps_series_movie_1d.py", ["scripts/deck_fonts.py"])],
     "figures/u2d_book_cutoff.manifest.json": [
         ("", "simulation and picture", "scripts/m3_d2.py", [])],
     "figures/u2d_gaussian.manifest.json": [
